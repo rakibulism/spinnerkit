@@ -43,33 +43,14 @@
   --color-backdrop: var(--color-backdrop);
   --color-spotlight: var(--color-spotlight);
 
-  /* Default UI font: Geist Pixel Circle (variable set on <body> by next/font). */
-  --font-sans: var(--font-geist-pixel-circle), ui-sans-serif, system-ui, sans-serif;
-
-  --font-pixel-square: var(--font-geist-pixel-square);
-  --font-pixel-grid: var(--font-geist-pixel-grid);
-  --font-pixel-circle: var(--font-geist-pixel-circle);
-  --font-pixel-triangle: var(--font-geist-pixel-triangle);
-  --font-pixel-line: var(--font-geist-pixel-line);
+  /* Default UI font: Geist Sans (variable set on <body> by next/font). */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
   --animate-dot-pulse: dot-pulse calc(900ms * var(--sk-speed, 1)) ease-in-out infinite;
   --animate-dot-collapse: dot-collapse calc(260ms * var(--sk-speed, 1))
     cubic-bezier(0.22, 1, 0.36, 1) forwards;
   --animate-dot-ripple: dot-ripple calc(1000ms * var(--sk-speed, 1)) ease-in-out infinite;
   --animate-scanline: scanline calc(1800ms * var(--sk-speed, 1)) linear infinite;
-  /* Close-button cross dots: CSS-driven so it survives parent compositing (e.g. Framer filter/blur wrappers). */
-  --animate-close-cross-dot: close-cross-dot 630ms ease-in-out infinite;
-
-  @keyframes close-cross-dot {
-    0%,
-    100% {
-      opacity: 0.2;
-    }
-
-    45% {
-      opacity: 1;
-    }
-  }
 
   @keyframes dot-pulse {
     0%,
@@ -237,7 +218,7 @@
 body {
   margin: 0;
   min-height: 100dvh;
-  /* Default typeface: Geist Pixel Circle via GeistPixelCircle.className on <body> in layout. */
+  /* Default typeface: Geist Sans via GeistSans.className on <body> in layout. */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   background: radial-gradient(900px 520px at 50% -180px, var(--color-spotlight), transparent 58%),
@@ -303,20 +284,11 @@ pre {
   box-sizing: border-box;
 }
 
-body[data-playground-route="true"] > .fixed.right-4.top-4 {
-  right: calc(1rem + 42px + 0.5rem);
-}
-
-.dialkit-panel[data-position="top-right"]:not(:has(.dialkit-panel-inner[data-collapsed="true"])) {
-  top: calc(1rem + 42px + 0.5rem);
-  right: 1rem;
-}
-
 /* top-right: library only scrolls top-left inner; cap height so controls can scroll */
 body[data-playground-route="true"]
   .dialkit-panel[data-position="top-right"]
   .dialkit-panel-inner:not([data-collapsed="true"]) {
-  max-height: calc(100dvh - 1rem - 42px - 0.5rem - 1rem);
+  max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-bottom: 12px !important;

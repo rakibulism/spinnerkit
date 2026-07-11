@@ -67,20 +67,18 @@ export const LoaderGalleryGridCard = memo(function LoaderGalleryGridCard({
       ref={cardRef}
       type="button"
       onClick={handleSelect}
-      className="aspect-square cursor-pointer bg-surface/80 rounded-3xl relative group"
+      className="aspect-square cursor-pointer bg-surface/80 rounded-3xl relative group flex flex-col overflow-hidden"
     >
-      <div className="theme-text-strong pointer-events-none absolute inset-x-2 bottom-2 z-20 rounded-md px-2 py-1 text-center text-[11px] font-medium tracking-wide">
-        {item.title}
+      <div className="flex flex-1 items-center justify-center" style={previewStyle}>
+        {ignoreReducedMotion ? (
+          <ReducedMotionOverrideProvider reducedMotion={false}>
+            {previewNode}
+          </ReducedMotionOverrideProvider>
+        ) : previewNode}
       </div>
 
-      <div className="relative flex h-full flex-col">
-        <div className="flex flex-1 items-center justify-center " style={previewStyle}>
-          {ignoreReducedMotion ? (
-            <ReducedMotionOverrideProvider reducedMotion={false}>
-              {previewNode}
-            </ReducedMotionOverrideProvider>
-          ) : previewNode}
-        </div>
+      <div className="theme-text-strong shrink-0 border-t border-background bg-surface-muted w-full px-3 py-2.5 text-center text-[11px] font-medium tracking-wide">
+        {item.title}
       </div>
     </button>
   );

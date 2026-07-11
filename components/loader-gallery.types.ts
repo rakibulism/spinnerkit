@@ -4,15 +4,10 @@ import type { SpinnerkitCommonProps } from "@/loaders";
 
 export type LoaderPreviewOverrideMap = Partial<Record<string, Partial<SpinnerkitCommonProps>>>;
 
-export type HeroNavLink = {
-  label: string;
-  href: string;
-};
-
 export type LoaderGalleryHeroContent = {
+  eyebrow: ReactNode;
   title: ReactNode;
   description: ReactNode;
-  navLinks: readonly HeroNavLink[];
   installCommand: string;
 };
 

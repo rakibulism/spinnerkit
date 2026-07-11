@@ -1,12 +1,12 @@
 "use client";
 
-import { ThemeDotGridIcon } from "@/components/package-manager-install-toolbar";
+import { Moon, Sun } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 type ThemeMode = "light" | "dark";
 
 const THEME_STORAGE_KEY = "spinnerkit-theme";
-const DEFAULT_THEME: ThemeMode = "dark";
+const DEFAULT_THEME: ThemeMode = "light";
 const THEME_TRANSITION_STYLE_ID = "spinnerkit-theme-transition-styles";
 
 function updateTransitionStyles(css: string) {
@@ -63,7 +63,11 @@ function applyTheme(theme: ThemeMode) {
   root.style.colorScheme = theme;
 }
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  className?: string;
+}
+
+export function ThemeToggle({ className }: ThemeToggleProps) {
   const [theme, setTheme] = useState<ThemeMode | null>(null);
 
   useEffect(() => {
@@ -101,11 +105,13 @@ export function ThemeToggle() {
       type="button"
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
       onClick={toggleTheme}
-      className="inline-flex w-max min-w-0 rounded-xl bg-surface p-1 text-fg-strong transition-[opacity,color] duration-150 ease-out hover:opacity-90 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring)"
+      className={className}
     >
-      <span className="flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg bg-bg p-[7px]">
-        <ThemeDotGridIcon className="size-4 sm:size-5" />
-      </span>
+      {theme === "dark" ? (
+        <Sun className="size-4 sm:size-[18px]" strokeWidth={1.75} />
+      ) : (
+        <Moon className="size-4 sm:size-[18px]" strokeWidth={1.75} />
+      )}
     </button>
   );
 }

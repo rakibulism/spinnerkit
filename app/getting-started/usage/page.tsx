@@ -20,7 +20,7 @@ const componentsJsonExample = `{
     "hooks": "@/hooks"
   },
   "registries": {
-    "@spinnerkit": "https://spinnerkit.zzzzshawn.cloud/r/{name}.json"
+    "@spinnerkit": "https://spinnerkit.vercel.app/r/{name}.json"
   }
 }`;
 

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import Link from "next/link";
 import {
   LoaderDetailsDrawer,
   type ExamplePreviewId
@@ -26,9 +25,6 @@ import { loaderComponentMap } from "@/lib/loader-component-map";
 import { ReducedMotionOverrideProvider } from "@/loaders/hooks/use-prefers-reduced-motion";
 import { SpinnerkitIcon, type SpinnerkitColorPreset, type SpinnerkitCommonProps } from "@/loaders";
 import { LOADER_GALLERY_PREVIEW_PROPS } from "@/lib/loader-gallery-preview-props";
-
-const heroNavLinkClassName =
-  "text-fg-dim inline-block outline-offset-2 transition-[color,transform] duration-200 ease-out hover:text-link-hover focus-visible:text-link-hover motion-reduce:transition-colors";
 
 const HOMEPAGE_COLOR_PRESETS = [
   { id: "solid-theme", label: "Theme", fill: "var(--color-dot-on)", glow: "var(--color-dot-on)", swatch: "var(--color-dot-on)" },
@@ -101,12 +97,11 @@ export function LoaderGallery({
     setSelectedSlug(slug);
   }, []);
   const resolvedHero = {
+    eyebrow: heroContent?.eyebrow ?? LOADER_GALLERY_DEFAULT_HERO_CONTENT.eyebrow,
     title: heroContent?.title ?? LOADER_GALLERY_DEFAULT_HERO_CONTENT.title,
     description: heroContent?.description ?? LOADER_GALLERY_DEFAULT_HERO_CONTENT.description,
-    navLinks: heroContent?.navLinks ?? LOADER_GALLERY_DEFAULT_HERO_CONTENT.navLinks,
     installCommand: heroContent?.installCommand ?? LOADER_GALLERY_DEFAULT_HERO_CONTENT.installCommand
   };
-  const firstLoaderSlug = items[0]?.slug ?? "sk-square-1";
 
   const selected = useMemo(
     () => items.find((item) => item.slug === selectedSlug) ?? null,
@@ -206,44 +201,26 @@ export function LoaderGallery({
     <main
       className={`relative mx-auto min-h-dvh w-full max-w-[1400px] px-4 py-8 sm:px-6 sm:py-10 flex flex-col gap-6 lg:gap-10 lg:px-8${className ? ` ${className}` : ""}`}
     >
-      <section className="">
-        <div className="mt-10 sm:mt-8 grid gap-6 lg:grid-cols-[1.4fr_auto] lg:items-end">
-          <div className="flex flex-col gap-8">
-            <div className="space-y-4">
-              <div className="flex  justify-between w-full sm:gap-4">
+      <section className="mt-14 sm:mt-16">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center lg:gap-7">
+          <span className="theme-text-muted inline-flex w-max items-center gap-2 rounded-full border border-border-soft bg-surface-soft px-3 py-1 text-xs font-medium tracking-wide sm:text-sm">
+            <span className="size-1.5 shrink-0 rounded-full bg-spinnerkit" aria-hidden="true" />
+            {resolvedHero.eyebrow}
+          </span>
 
-                <h1 className="theme-text-strong text-balance text-3xl tracking-tight sm:text-8xl">
-                  {resolvedHero.title}
-                </h1>
-                <div className="flex w-max shrink-0 flex-col items-end gap-1 sm:gap-2 text-xs sm:text-2xl pt-1.5 sm:pt-4">
-                  {resolvedHero.navLinks.map((link) => (
-                    <Link key={link.href} href={link.href} className={heroNavLinkClassName}>
-                      {link.label}
-                    </Link>
-                  ))}
-                  <Link
-                    href={`/playground?loader=${encodeURIComponent(firstLoaderSlug)}`}
-                    className={heroNavLinkClassName}
-                  >
-                    Playground
-                  </Link>
-                  <Link href="/showcase" className={heroNavLinkClassName}>
-                    Showcase
-                  </Link>
-                </div>
-              </div>
-              <p className=" max-w-[65ch] text-pretty tracking-tight text-sm leading-relaxed  sm:text-2xl">
-                {resolvedHero.description}
-              </p>
-            </div>
-            <div className="flex flex-col gap-3">
-              <LoaderGalleryHeroInstallCommand installCommand={resolvedHero.installCommand} />
-            </div>
-          </div>
+          <h1 className="theme-text-strong text-balance text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+            {resolvedHero.title}
+          </h1>
+          <p className="theme-text-muted max-w-[60ch] text-pretty text-base leading-relaxed sm:text-xl">
+            {resolvedHero.description}
+          </p>
+
+          <LoaderGalleryHeroInstallCommand installCommand={resolvedHero.installCommand} />
         </div>
       </section>
 
       <section className="">
+        <p className="theme-text-dim mb-3 text-xs font-medium tracking-wide uppercase">Preview color</p>
         <LayoutGroup id="homepage-color-presets">
           <div className="flex items-center gap-0">
             {HOMEPAGE_COLOR_PRESETS.map((preset) => {

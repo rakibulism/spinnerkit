@@ -2,6 +2,7 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
 import {
   PackageManagerInstallCard,
   TitledCodeCopyCard,
@@ -13,7 +14,6 @@ import {
 } from "@/components/loader-details-drawer.constants";
 import { DrawerPreviewPane } from "@/components/loader-details-drawer/drawer-preview-pane";
 import { ExampleUsageDotRail } from "@/components/loader-details-drawer/example-usage-dot-rail";
-import { FloatingCloseCrossDots } from "@/components/loader-details-drawer/floating-close-cross-dots";
 import { MeasuredCliManualDotRail } from "@/components/loader-details-drawer/measured-cli-manual-dot-rail";
 import { HIDE_CODE_SCROLLBARS } from "@/lib/hide-code-scrollbar-class";
 import { LoaderPropsReference } from "@/lib/loader-props-reference";
@@ -361,7 +361,7 @@ export function ColorAndLook() {
                   aria-label="Close dialog"
                   className="pointer-events-auto inline-grid place-items-center rounded-lg bg-bg p-2 h-max text-fg-strong"
                 >
-                  <FloatingCloseCrossDots />
+                  <X className="size-4" strokeWidth={1.75} aria-hidden />
                 </Dialog.Close>
               </motion.div>
             ) : null}
