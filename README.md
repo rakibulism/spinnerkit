@@ -1,39 +1,72 @@
-# spinnerkit
+# Dot Matrix
 
-A motion system for spinning UI, not a single loader. One `<Spin />` component, seven configurable spinning variants, no unrelated motion.
+55+ free, open-source dot-matrix loaders for React — built with TypeScript, Tailwind CSS, and shadcn. Install one, copy the code, and make it yours.
+
+**[spinnerkit.vercel.app](https://spinnerkit.vercel.app/)**
+
+## Features
+
+- **55+ loaders** across square, circular, hex, triangle, and 3×3 grid variants
+- **Install via the shadcn CLI** — code lands in your repo, not a node_modules black box
+- **Typed props** for size, dot size, pattern, speed, and color presets
+- **Reduced-motion aware** — respects `prefers-reduced-motion` out of the box
+- **Zero required runtime dependency** — Framer Motion is optional per-loader
 
 ## Usage
 
-```tsx
-import { Spin } from "./spin";
+Install a loader with the shadcn CLI:
 
-<Spin variant="orbit" size={48} speed={1.6} direction="clockwise" easing="ease-in-out" color="auto" interactive />;
+```bash
+npx shadcn@latest add @dotmatrix/dotm-square-3
 ```
 
-## Props
+Then use it like any other component:
 
-| Prop          | Type                                                        | Default        |
-| ------------- | ----------------------------------------------------------- | -------------- |
-| `variant`     | `"grid" \| "orbit" \| "ring" \| "spiral" \| "pulse" \| "scatter" \| "matrix"` | `"ring"`  |
-| `size`        | `number` (px)                                                | `48`            |
-| `speed`       | `number` (seconds per revolution)                            | `1.6`           |
-| `direction`   | `"clockwise" \| "counter"`                                   | `"clockwise"`   |
-| `easing`      | `"linear" \| "ease-in-out"`                                   | `"ease-in-out"` |
-| `delay`       | `number` (seconds)                                           | `0`             |
-| `gap`         | `number` (px, grid variant)                                   | `4`             |
-| `color`       | `"auto" \| string`                                            | `"auto"`        |
-| `interactive` | `boolean`                                                    | `false`         |
+```tsx
+import { DotmSquare3 } from "@/components/ui/dotm-square-3";
 
-When `interactive` is set: hover reverses direction, click ramps up speed, and the animation starts slow on load before normalizing.
+export function Example() {
+  return <DotmSquare3 size={36} dotSize={5} pattern="full" speed={1.8} />;
+}
+```
 
-## Variants
-
-Grid, Orbit, Ring, Spiral, Pulse, Scatter, Matrix (a diamond masked out of a 5x5 dot grid, lit by a diagonal brightness sweep) — see the demo page (`npm run dev`) for a live grid preview with copy-paste snippets for each.
+Browse the full catalog and copy-paste manual setup instructions at [spinnerkit.vercel.app](https://spinnerkit.vercel.app/).
 
 ## Development
 
+Requires Node.js >= 20.9 and [pnpm](https://pnpm.io/).
+
 ```bash
-npm install
-npm run dev     # demo page at localhost:5173
-npm run build   # production build
+pnpm install    # install dependencies
+pnpm dev        # start the dev server at localhost:3000
+pnpm build      # production build
+pnpm test       # run the test suite
+pnpm typecheck  # type-check the project
+pnpm lint       # lint the project
 ```
+
+Registry JSON files consumed by the shadcn CLI are generated from `loaders/` via:
+
+```bash
+pnpm registry:build
+```
+
+## Project structure
+
+- `app/` — Next.js routes for the docs site (introduction, usage, manual setup, playground, showcase)
+- `loaders/` — the loader components themselves, organized by shape family
+- `components/` — site UI (gallery, drawers, code panels, etc.)
+- `public/r/` — generated shadcn registry JSON served to the CLI
+- `scripts/` — registry build and smoke-test scripts
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes, add a new loader, and run the test suite locally. Please also review our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Found a vulnerability? Please see [SECURITY.md](SECURITY.md) for how to report it responsibly.
+
+## License
+
+[MIT](LICENSE) © rakibulism
