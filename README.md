@@ -1,6 +1,6 @@
-# Dot Matrix
+# Spinnerkit
 
-55+ free, open-source dot-matrix loaders for React — built with TypeScript, Tailwind CSS, and shadcn. Install one, copy the code, and make it yours.
+55+ free, open-source dot-grid loaders for React — built with TypeScript, Tailwind CSS, and shadcn. Install one, copy the code, and make it yours.
 
 **[spinnerkit.vercel.app](https://spinnerkit.vercel.app/)**
 
@@ -17,16 +17,16 @@
 Install a loader with the shadcn CLI:
 
 ```bash
-npx shadcn@latest add @dotmatrix/dotm-square-3
+npx shadcn@latest add @spinnerkit/sk-square-3
 ```
 
 Then use it like any other component:
 
 ```tsx
-import { DotmSquare3 } from "@/components/ui/dotm-square-3";
+import { SkSquare3 } from "@/components/ui/sk-square-3";
 
 export function Example() {
-  return <DotmSquare3 size={36} dotSize={5} pattern="full" speed={1.8} />;
+  return <SkSquare3 size={36} dotSize={5} pattern="full" speed={1.8} />;
 }
 ```
 

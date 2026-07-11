@@ -4,7 +4,7 @@ import {
   ReducedMotionOverrideProvider,
   usePrefersReducedMotion
 } from "../hooks/use-prefers-reduced-motion";
-import { DotMatrixIcon } from "../loaders/dot-matrix-icon";
+import { SpinnerkitIcon } from "../loaders/spinnerkit-icon";
 
 describe("reduced motion", () => {
   beforeEach(() => {
@@ -28,9 +28,9 @@ describe("reduced motion", () => {
   });
 
   it("disables active animation classes when reduced motion is preferred", () => {
-    const { container } = render(<DotMatrixIcon animated />);
-    expect(container.querySelector(".dmx-ripple")).toBeNull();
-    expect(container.querySelector(".dmx-collapse")).toBeNull();
+    const { container } = render(<SpinnerkitIcon animated />);
+    expect(container.querySelector(".sk-ripple")).toBeNull();
+    expect(container.querySelector(".sk-collapse")).toBeNull();
   });
 
   it("allows scoped override to disable reduced motion for previews", () => {

@@ -14,25 +14,25 @@ export interface ManualSetupSources {
 }
 
 const importRewrites: ReadonlyArray<{ from: string; to: string }> = [
-  { from: "../base/dot-matrix-base", to: "./dotmatrix-core" },
-  { from: "../base/dot-matrix-3-base", to: "./dotmatrix-core" },
-  { from: "../core/circle-mask", to: "./dotmatrix-core" },
-  { from: "../core/cx", to: "./dotmatrix-core" },
-  { from: "../core/glyph-spin-3-factory", to: "./dotmatrix-core" },
-  { from: "../core/dotm-3x3-component-factory", to: "./dotmatrix-core" },
-  { from: "../core/diagonal-wave-3-factory", to: "./dotmatrix-core" },
-  { from: "../core/grid-paths", to: "./dotmatrix-core" },
-  { from: "../core/grid-paths-3", to: "./dotmatrix-core" },
-  { from: "../core/hydration-inline-style", to: "./dotmatrix-core" },
-  { from: "../core/opacity-triplet", to: "./dotmatrix-core" },
-  { from: "../core/path-wave-factory", to: "./dotmatrix-core" },
-  { from: "../core/patterns", to: "./dotmatrix-core" },
-  { from: "../core/patterns-3", to: "./dotmatrix-core" },
-  { from: "../types", to: "./dotmatrix-core" },
-  { from: "../hooks/use-cycle-phase", to: "./dotmatrix-hooks" },
-  { from: "../hooks/use-stepped-cycle", to: "./dotmatrix-hooks" },
-  { from: "../hooks/use-prefers-reduced-motion", to: "./dotmatrix-hooks" },
-  { from: "../core/phases", to: "./dotmatrix-hooks" }
+  { from: "../base/spinnerkit-base", to: "./spinnerkit-core" },
+  { from: "../base/spinnerkit-3-base", to: "./spinnerkit-core" },
+  { from: "../core/circle-mask", to: "./spinnerkit-core" },
+  { from: "../core/cx", to: "./spinnerkit-core" },
+  { from: "../core/glyph-spin-3-factory", to: "./spinnerkit-core" },
+  { from: "../core/sk-3x3-component-factory", to: "./spinnerkit-core" },
+  { from: "../core/diagonal-wave-3-factory", to: "./spinnerkit-core" },
+  { from: "../core/grid-paths", to: "./spinnerkit-core" },
+  { from: "../core/grid-paths-3", to: "./spinnerkit-core" },
+  { from: "../core/hydration-inline-style", to: "./spinnerkit-core" },
+  { from: "../core/opacity-triplet", to: "./spinnerkit-core" },
+  { from: "../core/path-wave-factory", to: "./spinnerkit-core" },
+  { from: "../core/patterns", to: "./spinnerkit-core" },
+  { from: "../core/patterns-3", to: "./spinnerkit-core" },
+  { from: "../types", to: "./spinnerkit-core" },
+  { from: "../hooks/use-cycle-phase", to: "./spinnerkit-hooks" },
+  { from: "../hooks/use-stepped-cycle", to: "./spinnerkit-hooks" },
+  { from: "../hooks/use-prefers-reduced-motion", to: "./spinnerkit-hooks" },
+  { from: "../core/phases", to: "./spinnerkit-hooks" }
 ];
 
 export async function getLoaderSource(fileName: string): Promise<string> {
@@ -44,17 +44,17 @@ export async function getLoaderSource(fileName: string): Promise<string> {
 
 export async function getManualSetupSources(): Promise<ManualSetupSources> {
   const [coreSource, hooksSource, cssSource] = await Promise.all([
-    readFile(path.join(manualRoot, "dotmatrix-core.tsx"), "utf-8"),
-    readFile(path.join(manualRoot, "dotmatrix-hooks.ts"), "utf-8"),
+    readFile(path.join(manualRoot, "spinnerkit-core.tsx"), "utf-8"),
+    readFile(path.join(manualRoot, "spinnerkit-hooks.ts"), "utf-8"),
     readFile(path.join(loadersRoot, "styles.css"), "utf-8")
   ]);
 
   return {
-    coreFilePath: "components/ui/dotmatrix-core.tsx",
+    coreFilePath: "components/ui/spinnerkit-core.tsx",
     coreSource,
-    hooksFilePath: "components/ui/dotmatrix-hooks.ts",
+    hooksFilePath: "components/ui/spinnerkit-hooks.ts",
     hooksSource,
-    cssFilePath: "components/dotmatrix-loader.css",
+    cssFilePath: "components/spinnerkit-loader.css",
     cssSource
   };
 }

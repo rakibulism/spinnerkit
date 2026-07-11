@@ -20,20 +20,20 @@ const componentsJsonExample = `{
     "hooks": "@/hooks"
   },
   "registries": {
-    "@dotmatrix": "https://dotmatrix.zzzzshawn.cloud/r/{name}.json"
+    "@spinnerkit": "https://spinnerkit.zzzzshawn.cloud/r/{name}.json"
   }
 }`;
 
-const installCommand = `npx shadcn@latest add @dotmatrix/dotm-square-3`;
-const installAllCommand = `npx shadcn@latest add @dotmatrix/all`;
+const installCommand = `npx shadcn@latest add @spinnerkit/sk-square-3`;
+const installAllCommand = `npx shadcn@latest add @spinnerkit/all`;
 
 const globalsCssImportExample = `@import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "../components/dotmatrix-loader.css";
+@import "../components/spinnerkit-loader.css";
 @custom-variant dark (&:is(.dark *));`;
 
-const usageExample = `import { DotmSquare3 } from "@/components/ui/dotm-square-3";
+const usageExample = `import { SkSquare3 } from "@/components/ui/sk-square-3";
 
 export function SaveButton({ isSaving }: { isSaving: boolean }) {
   return (
@@ -42,7 +42,7 @@ export function SaveButton({ isSaving }: { isSaving: boolean }) {
       disabled={isSaving}
       className="inline-flex items-center gap-2 rounded-md border px-3 py-2"
     >
-      {isSaving ? <DotmSquare3 size={18} dotSize={3} aria-label="Saving" /> : null}
+      {isSaving ? <SkSquare3 size={18} dotSize={3} aria-label="Saving" /> : null}
       <span>{isSaving ? "Saving..." : "Save changes"}</span>
     </button>
   );
@@ -54,9 +54,9 @@ export default function UsagePage() {
       <section className="theme-page-shell grid gap-6 rounded-2xl py-10 sm:p-6">
         <header className="grid gap-3">
           <p className="theme-text-muted text-xs">Usage</p>
-          <h1 className="theme-text-strong text-2xl tracking-tight sm:text-3xl">Install Dot Matrix from the registry</h1>
+          <h1 className="theme-text-strong text-2xl tracking-tight sm:text-3xl">Install Spinnerkit from the registry</h1>
           <p className="theme-text max-w-[72ch] text-sm leading-relaxed">
-            Dot Matrix loaders ship through a custom shadcn registry (scoped as <code className="font-mono text-[0.9em]">@dotmatrix</code>
+            Spinnerkit loaders ship through a custom shadcn registry (scoped as <code className="font-mono text-[0.9em]">@spinnerkit</code>
             {" "}in the CLI) so the install flow stays familiar: configure once, pull the items you need, then adapt each loader to your product.
           </p>
         </header>
@@ -78,10 +78,10 @@ export default function UsagePage() {
         <section className="grid gap-3">
           <h2 className="theme-text-strong text-lg tracking-tight">Configure the registry</h2>
           <p className="theme-text max-w-[72ch] text-sm leading-relaxed">
-            Add the <code className="font-mono text-[0.9em]">@dotmatrix</code> entry in the{" "}
+            Add the <code className="font-mono text-[0.9em]">@spinnerkit</code> entry in the{" "}
             <code className="font-mono text-[0.9em]">registries</code> field of{" "}
             <code className="font-mono text-[0.9em]">components.json</code> so the CLI can resolve items like{" "}
-            <code className="font-mono text-[0.9em]">@dotmatrix/dotm-square-3</code>.
+            <code className="font-mono text-[0.9em]">@spinnerkit/sk-square-3</code>.
           </p>
           <ManualCodePanel
             title="components.json"
@@ -102,10 +102,10 @@ export default function UsagePage() {
           </p>
           <ManualCodePanel title="Install all loaders" code={installAllCommand} lang="bash" />
           <ul className="theme-text grid gap-2 text-sm leading-relaxed">
-            <li>- `@dotmatrix/dotm-square-3`</li>
-            <li>- `@dotmatrix/dotm-circular-5`</li>
-            <li>- `@dotmatrix/dotm-triangle-2`</li>
-            <li>- `@dotmatrix/all`</li>
+            <li>- `@spinnerkit/sk-square-3`</li>
+            <li>- `@spinnerkit/sk-circular-5`</li>
+            <li>- `@spinnerkit/sk-triangle-2`</li>
+            <li>- `@spinnerkit/all`</li>
           </ul>
           <p className="theme-text text-sm leading-relaxed">
             Installed files are local. Rename, restyle, and retime motion as needed.
@@ -115,7 +115,7 @@ export default function UsagePage() {
         <section className="grid gap-3">
           <h2 className="theme-text-strong text-lg tracking-tight">Ensure loader styles are imported</h2>
           <p className="theme-text max-w-[72ch] text-sm leading-relaxed">
-            Dot Matrix loaders depend on <code className="font-mono text-[0.9em]">dotmatrix-loader.css</code>. If your
+            Spinnerkit loaders depend on <code className="font-mono text-[0.9em]">spinnerkit-loader.css</code>. If your
             setup does not inject it automatically, add this import in{" "}
             <code className="font-mono text-[0.9em]">app/globals.css</code>.
           </p>
@@ -160,7 +160,7 @@ export default function UsagePage() {
             >
               introduction
             </Link>{" "}
-            for what Dot Matrix is aiming for and its constraints.
+            for what Spinnerkit is aiming for and its constraints.
           </p>
         </section>
       </section>

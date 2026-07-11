@@ -1,10 +1,10 @@
-import type { MatrixPattern } from "../types";
+import type { DotGridPattern } from "../types";
 
-export const MATRIX_SIZE = 5;
+export const GRID_SIZE = 5;
 
-const CENTER = Math.floor(MATRIX_SIZE / 2);
+const CENTER = Math.floor(GRID_SIZE / 2);
 
-const RANGE = [...Array(MATRIX_SIZE).keys()];
+const RANGE = [...Array(GRID_SIZE).keys()];
 
 export const FULL_INDEXES = RANGE.flatMap((row) =>
   RANGE.map((col) => rowMajorIndex(row, col))
@@ -17,7 +17,7 @@ export const DIAMOND_INDEXES = FULL_INDEXES.filter((index) => {
 
 export const OUTLINE_INDEXES = FULL_INDEXES.filter((index) => {
   const { row, col } = indexToCoord(index);
-  return row === 0 || row === MATRIX_SIZE - 1 || col === 0 || col === MATRIX_SIZE - 1;
+  return row === 0 || row === GRID_SIZE - 1 || col === 0 || col === GRID_SIZE - 1;
 });
 
 export const CROSS_INDEXES = FULL_INDEXES.filter((index) => {
@@ -41,7 +41,7 @@ export const ROSE_INDEXES = FULL_INDEXES.filter((index) => {
   return rose > 0.6 && radius >= 1;
 });
 
-const PATTERN_INDEXES: Record<MatrixPattern, number[]> = {
+const PATTERN_INDEXES: Record<DotGridPattern, number[]> = {
   diamond: DIAMOND_INDEXES,
   full: FULL_INDEXES,
   outline: OUTLINE_INDEXES,
@@ -50,18 +50,18 @@ const PATTERN_INDEXES: Record<MatrixPattern, number[]> = {
   rings: RINGS_INDEXES
 };
 
-export function getPatternIndexes(pattern: MatrixPattern = "diamond"): number[] {
+export function getPatternIndexes(pattern: DotGridPattern = "diamond"): number[] {
   return PATTERN_INDEXES[pattern];
 }
 
 export function rowMajorIndex(row: number, col: number): number {
-  return row * MATRIX_SIZE + col;
+  return row * GRID_SIZE + col;
 }
 
 export function indexToCoord(index: number): { row: number; col: number } {
   return {
-    row: Math.floor(index / MATRIX_SIZE),
-    col: index % MATRIX_SIZE
+    row: Math.floor(index / GRID_SIZE),
+    col: index % GRID_SIZE
   };
 }
 

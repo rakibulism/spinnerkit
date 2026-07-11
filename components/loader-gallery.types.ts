@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import type { LoaderCard } from "@/components/loader-details-drawer";
-import type { DotMatrixCommonProps } from "@/loaders";
+import type { SpinnerkitCommonProps } from "@/loaders";
 
-export type LoaderPreviewOverrideMap = Partial<Record<string, Partial<DotMatrixCommonProps>>>;
+export type LoaderPreviewOverrideMap = Partial<Record<string, Partial<SpinnerkitCommonProps>>>;
 
 export type HeroNavLink = {
   label: string;

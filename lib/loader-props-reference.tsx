@@ -27,7 +27,7 @@ const PROP_ROWS: readonly PropRow[] = [
     name: "size",
     type: "number",
     description:
-      "Overall scale of the loader. Matrix loaders derive the outer box from the grid track span (and ignore this when you use a fixed `cellPadding` / box layout on square & circular).",
+      "Overall scale of the loader. Grid loaders derive the outer box from the grid track span (and ignore this when you use a fixed `cellPadding` / box layout on square & circular).",
     default: d((k) =>
       k === "triangle" ? "30" : k === "hex" ? "42" : k === "3x3" ? "24" : "24"
     ),
@@ -74,13 +74,13 @@ const PROP_ROWS: readonly PropRow[] = [
   {
     name: "className",
     type: "string",
-    description: "Optional class on the root / wrapper (and on the matrix root when not using the slot wrapper).",
+    description: "Optional class on the root / wrapper (and on the grid root when not using the slot wrapper).",
     kinds: ["square", "circular", "triangle", "hex", "3x3"]
   },
   {
     name: "muted",
     type: "boolean",
-    description: "Enables the muted dmx look (softer visual treatment on the root).",
+    description: "Enables the muted sk look (softer visual treatment on the root).",
     default: "false",
     kinds: ["square", "circular", "triangle", "hex", "3x3"]
   },
@@ -96,7 +96,7 @@ const PROP_ROWS: readonly PropRow[] = [
     name: "halo",
     type: "number (0…1)",
     description:
-      "Uniform glow on every active dot: 0 is off, 1 is strongest. Same `--dmx-bloom-level` as `bloom`, with a slightly wider drop-shadow falloff than selective bloom only.",
+      "Uniform glow on every active dot: 0 is off, 1 is strongest. Same `--sk-bloom-level` as `bloom`, with a slightly wider drop-shadow falloff than selective bloom only.",
     default: "0",
     kinds: ["square", "circular", "triangle", "hex", "3x3"]
   },
@@ -132,7 +132,7 @@ const PROP_ROWS: readonly PropRow[] = [
   {
     name: "pattern",
     type: PATTERN_TYPE,
-    description: `Active cells on the matrix projection. One of: ${PATTERN_LIST.join(", ")}.`,
+    description: `Active cells on the grid projection. One of: ${PATTERN_LIST.join(", ")}.`,
     default: '"full"',
     kinds: ["square", "hex", "3x3"]
   },
@@ -159,7 +159,7 @@ const PROP_ROWS: readonly PropRow[] = [
     name: "cellPadding",
     type: "number",
     description:
-      "Fixed gap in pixels between grid tracks. When set, layout uses `dotSize * N + cellPadding * (N - 1)` (N is the matrix dimension) and ignores `size` for track spacing.",
+      "Fixed gap in pixels between grid tracks. When set, layout uses `dotSize * N + cellPadding * (N - 1)` (N is the grid dimension) and ignores `size` for track spacing.",
     default: d((k) => (k === "3x3" ? "1" : undefined)),
     kinds: ["square", "circular", "triangle", "hex", "3x3"]
   },
@@ -189,16 +189,16 @@ function resolveDefault(row: PropRow, kind: LoaderKind): string | undefined {
 }
 
 function loaderKindFromSlug(slug: string): LoaderKind {
-  if (slug.startsWith("dotm-3x3-")) {
+  if (slug.startsWith("sk-3x3-")) {
     return "3x3";
   }
-  if (slug.startsWith("dotm-triangle-")) {
+  if (slug.startsWith("sk-triangle-")) {
     return "triangle";
   }
-  if (slug.startsWith("dotm-circular-")) {
+  if (slug.startsWith("sk-circular-")) {
     return "circular";
   }
-  if (slug.startsWith("dotm-hex-")) {
+  if (slug.startsWith("sk-hex-")) {
     return "hex";
   }
   return "square";

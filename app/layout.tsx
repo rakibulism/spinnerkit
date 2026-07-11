@@ -7,12 +7,12 @@ const siteUrl =
     : undefined;
 
 const siteDescription =
-  "Dot Matrix is a React component library of dot matrix loaders—expressive loading primitives you install via the shadcn registry and own as local code.";
+  "Spinnerkit is a React component library of dot-grid loaders—expressive loading primitives you install via the shadcn registry and own as local code.";
 
-const defaultTitle = "Dot Matrix";
+const defaultTitle = "Spinnerkit";
 
 const ogImageAlt =
-  "Dot Matrix logo: white rounded square with six black dots on a light gray grid background.";
+  "Spinnerkit logo: white rounded square with six black dots on a light gray grid background.";
 
 const ogImage = {
   url: "/og.png",
@@ -56,7 +56,7 @@ const fontVariables = [
 
 const themeInitScript = `(() => {
   try {
-    const key = "dotmatrix-theme";
+    const key = "spinnerkit-theme";
     const stored = localStorage.getItem(key);
     if (stored === "light" || stored === "dark") {
       document.documentElement.dataset.theme = stored;
@@ -77,14 +77,14 @@ export const metadata: Metadata = {
   applicationName: defaultTitle,
   title: {
     default: defaultTitle,
-    template: "%s · Dot Matrix"
+    template: "%s · Spinnerkit"
   },
   description: siteDescription,
   keywords: [
-    "Dot Matrix",
+    "Spinnerkit",
     "React",
     "component library",
-    "dot matrix",
+    "dot grid",
     "loaders",
     "loading",
     "shadcn",

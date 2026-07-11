@@ -1,20 +1,20 @@
 import type { CSSProperties } from "react";
-import type { DotMatrixColorPreset } from "./core/color-presets";
+import type { SpinnerkitColorPreset } from "./core/color-presets";
 
-export type MatrixPattern = "diamond" | "full" | "outline" | "rose" | "cross" | "rings";
+export type DotGridPattern = "diamond" | "full" | "outline" | "rose" | "cross" | "rings";
 export type DotShape = "circle" | "square" | "diamond" | "hearts";
 
-export type DotMatrixPhase = "idle" | "collapse" | "hoverRipple" | "loadingRipple";
+export type SpinnerkitPhase = "idle" | "collapse" | "hoverRipple" | "loadingRipple";
 
-export interface DotMatrixCommonProps {
+export interface SpinnerkitCommonProps {
   size?: number;
   dotSize?: number;
   color?: string;
-  colorPreset?: DotMatrixColorPreset;
+  colorPreset?: SpinnerkitColorPreset;
   speed?: number;
   ariaLabel?: string;
   className?: string;
-  pattern?: MatrixPattern;
+  pattern?: DotGridPattern;
   muted?: boolean;
   /**
    * Adds a glow on dots from remapped opacity 0.6 (weakest) through 1 (strongest).
@@ -30,15 +30,15 @@ export interface DotMatrixCommonProps {
   dotClassName?: string;
   dotShape?: DotShape;
   /**
-   * Drives `--dmx-opacity-base` in CSS. Used in keyframe low/rest stops and idle dot tone (0–1).
+   * Drives `--sk-opacity-base` in CSS. Used in keyframe low/rest stops and idle dot tone (0–1).
    */
   opacityBase?: number;
   /**
-   * Drives `--dmx-opacity-mid`. Middle brightness in echo/snake and idle blend (0–1).
+   * Drives `--sk-opacity-mid`. Middle brightness in echo/snake and idle blend (0–1).
    */
   opacityMid?: number;
   /**
-   * Drives `--dmx-opacity-peak`. Brightest stops in dmx keyframes (0–1).
+   * Drives `--sk-opacity-peak`. Brightest stops in sk keyframes (0–1).
    */
   opacityPeak?: number;
   /**
@@ -47,7 +47,7 @@ export interface DotMatrixCommonProps {
    */
   cellPadding?: number;
   /**
-   * Exact outer **slot** size (px) for the loader; the matrix is **uniformly scaled** to fit inside
+   * Exact outer **slot** size (px) for the loader; the grid is **uniformly scaled** to fit inside
    * (like a viewBox), combined with `minSize` as `max(boxSize, minSize)`.
    */
   boxSize?: number;
@@ -65,7 +65,7 @@ export interface DotAnimationContext {
   angleFromCenter: number;
   radiusNormalized: number;
   manhattanDistance: number;
-  phase: DotMatrixPhase;
+  phase: SpinnerkitPhase;
   isActive: boolean;
   reducedMotion: boolean;
 }

@@ -24,7 +24,7 @@ import type {
 import { LoaderGalleryHeroInstallCommand } from "@/components/loader-gallery-hero-install-command";
 import { loaderComponentMap } from "@/lib/loader-component-map";
 import { ReducedMotionOverrideProvider } from "@/loaders/hooks/use-prefers-reduced-motion";
-import { DotMatrixIcon, type DotMatrixColorPreset, type DotMatrixCommonProps } from "@/loaders";
+import { SpinnerkitIcon, type SpinnerkitColorPreset, type SpinnerkitCommonProps } from "@/loaders";
 import { LOADER_GALLERY_PREVIEW_PROPS } from "@/lib/loader-gallery-preview-props";
 
 const heroNavLinkClassName =
@@ -77,9 +77,9 @@ const HOMEPAGE_COLOR_PRESETS = [
   }
 ] as const;
 
-function resolvePreviewProps(slug: string, overrides?: LoaderPreviewOverrideMap): DotMatrixCommonProps {
+function resolvePreviewProps(slug: string, overrides?: LoaderPreviewOverrideMap): SpinnerkitCommonProps {
   const base =
-    LOADER_GALLERY_PREVIEW_PROPS[slug] ?? LOADER_GALLERY_PREVIEW_PROPS["dotm-square-1"];
+    LOADER_GALLERY_PREVIEW_PROPS[slug] ?? LOADER_GALLERY_PREVIEW_PROPS["sk-square-1"];
   const override = overrides?.[slug];
   return override ? { ...base, ...override } : base;
 }
@@ -106,7 +106,7 @@ export function LoaderGallery({
     navLinks: heroContent?.navLinks ?? LOADER_GALLERY_DEFAULT_HERO_CONTENT.navLinks,
     installCommand: heroContent?.installCommand ?? LOADER_GALLERY_DEFAULT_HERO_CONTENT.installCommand
   };
-  const firstLoaderSlug = items[0]?.slug ?? "dotm-square-1";
+  const firstLoaderSlug = items[0]?.slug ?? "sk-square-1";
 
   const selected = useMemo(
     () => items.find((item) => item.slug === selectedSlug) ?? null,
@@ -127,29 +127,29 @@ export function LoaderGallery({
     if (!selected) {
       return (
         <ReducedMotionOverrideProvider reducedMotion={false}>
-          <DotMatrixIcon />
+          <SpinnerkitIcon />
         </ReducedMotionOverrideProvider>
       );
     }
 
-    const SelectedComponent = loaderComponentMap[selected.slug] ?? DotMatrixIcon;
-    const base: DotMatrixCommonProps = {
+    const SelectedComponent = loaderComponentMap[selected.slug] ?? SpinnerkitIcon;
+    const base: SpinnerkitCommonProps = {
       ...resolvePreviewProps(selected.slug, previewPropsOverrides),
-      colorPreset: activeColorPreset.id as DotMatrixColorPreset
+      colorPreset: activeColorPreset.id as SpinnerkitColorPreset
     };
     const detailSize = base.size ?? 30;
     const detailDotSize = base.dotSize ?? 4;
     const largeSize = Math.round(detailSize * detailPreviewScale);
     const largeDotSize = detailDotSize + detailPreviewDotBoost;
     const previewKey = `${selected.slug}-${activeExampleId ?? "default"}`;
-    const isSquareMatrix = selected.slug.startsWith("dotm-square-");
-    const is3x3Matrix = selected.slug.startsWith("dotm-3x3-");
-    const isTriangleMatrix = selected.slug.startsWith("dotm-triangle-");
+    const isSquareGrid = selected.slug.startsWith("sk-square-");
+    const is3x3Grid = selected.slug.startsWith("sk-3x3-");
+    const isTriangleGrid = selected.slug.startsWith("sk-triangle-");
 
     if (activeExampleId) {
-      // DotMatrixBase `cellPadding` / `boxSize` only apply to square & circular; triangle
+      // SpinnerkitBase `cellPadding` / `boxSize` only apply to square & circular; triangle
       // uses a 7×7 hand-built grid, so the layout example is not shown in the UI.
-      if (activeExampleId === "ex-layout" && isTriangleMatrix) {
+      if (activeExampleId === "ex-layout" && isTriangleGrid) {
         return (
           <ReducedMotionOverrideProvider reducedMotion={false}>
             <SelectedComponent
@@ -161,11 +161,11 @@ export function LoaderGallery({
           </ReducedMotionOverrideProvider>
         );
       }
-      const snippet: Partial<DotMatrixCommonProps> =
-        isTriangleMatrix && activeExampleId === "ex-opacity"
+      const snippet: Partial<SpinnerkitCommonProps> =
+        isTriangleGrid && activeExampleId === "ex-opacity"
           ? LOADER_GALLERY_EX_OPACITY_FOR_TRIANGLE
           : LOADER_GALLERY_EXAMPLE_SNIPPET_PROPS[activeExampleId];
-      const merged: DotMatrixCommonProps = { ...base, ...snippet };
+      const merged: SpinnerkitCommonProps = { ...base, ...snippet };
       // Same on-screen scale as the default (large) detail preview, not the snippet’s size/dotSize
       merged.size = largeSize;
       merged.dotSize = largeDotSize;
@@ -175,7 +175,7 @@ export function LoaderGallery({
       merged.speed = base.speed;
       merged.animated = base.animated;
       // `pattern` only applies to 5×5 square loaders; circular & triangle use fixed silhouttes.
-      if (activeExampleId === "ex-look" && (isSquareMatrix || is3x3Matrix)) {
+      if (activeExampleId === "ex-look" && (isSquareGrid || is3x3Grid)) {
         merged.pattern = "cross";
       } else {
         merged.pattern = base.pattern;
@@ -294,10 +294,10 @@ export function LoaderGallery({
             item={item}
             onSelect={handleSelectSlug}
             isAnimationEnabled={cardAnimationEnabled}
-            PreviewComponent={loaderComponentMap[item.slug] ?? DotMatrixIcon}
+            PreviewComponent={loaderComponentMap[item.slug] ?? SpinnerkitIcon}
             previewProps={{
               ...resolvePreviewProps(item.slug, previewPropsOverrides),
-              colorPreset: activeColorPreset.id as DotMatrixColorPreset
+              colorPreset: activeColorPreset.id as SpinnerkitColorPreset
             }}
             ignoreReducedMotion
           />

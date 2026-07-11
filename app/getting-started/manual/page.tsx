@@ -1,7 +1,7 @@
 import { ManualCodePanel } from "@/components/manual-code-panel";
 import { getManualSetupSources } from "@/lib/source";
 
-const cssImportLine = `@import "@/styles/dotmatrix-loader.css";`;
+const cssImportLine = `@import "@/styles/spinnerkit-loader.css";`;
 
 export default async function ManualGettingStartedPage() {
   const manualSetup = await getManualSetupSources();

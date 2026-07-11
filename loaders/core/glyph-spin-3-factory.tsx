@@ -2,11 +2,11 @@
 
 import { useMemo } from "react";
 
-import { DotMatrix3Base } from "../base/dot-matrix-3-base";
-import { useDotMatrixPhases } from "./phases";
+import { Spinnerkit3Base } from "../base/spinnerkit-3-base";
+import { useSpinnerkitPhases } from "./phases";
 import { useCyclePhase } from "../hooks/use-cycle-phase";
 import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
-import type { DotAnimationResolver, DotMatrixCommonProps } from "../types";
+import type { DotAnimationResolver, SpinnerkitCommonProps } from "../types";
 
 const BASE_OPACITY = 0.09;
 const PEAK_OPACITY = 0.88;
@@ -45,7 +45,7 @@ function glyphSpinOpacity(current: readonly number[], next: readonly number[], i
   return BASE_OPACITY + weight * (PEAK_OPACITY - BASE_OPACITY);
 }
 
-type GlyphSpin3ComponentProps = DotMatrixCommonProps;
+type GlyphSpin3ComponentProps = SpinnerkitCommonProps;
 
 export function createGlyphSpin3Component(
   displayName: string,
@@ -61,13 +61,13 @@ export function createGlyphSpin3Component(
     ...rest
   }: GlyphSpin3ComponentProps) {
     const reducedMotion = usePrefersReducedMotion();
-    const { phase: matrixPhase, onMouseEnter, onMouseLeave } = useDotMatrixPhases({
+    const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
       animated: Boolean(animated && !reducedMotion),
       hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
       speed
     });
     const cyclePhase = useCyclePhase({
-      active: !reducedMotion && matrixPhase !== "idle",
+      active: !reducedMotion && skPhase !== "idle",
       cycleMsBase: CYCLE_MS_BASE,
       speed
     });
@@ -81,7 +81,7 @@ export function createGlyphSpin3Component(
 
       return ({ isActive, index, reducedMotion: rm, phase }) => {
         if (!isActive) {
-          return { className: "dmx-inactive" };
+          return { className: "sk-inactive" };
         }
 
         if (rm || phase === "idle") {
@@ -93,13 +93,13 @@ export function createGlyphSpin3Component(
     }, [cyclePhase]);
 
     return (
-      <DotMatrix3Base
+      <Spinnerkit3Base
         {...rest}
         speed={speed}
         pattern={pattern}
         dotShape={dotShape}
         animated={animated}
-        phase={matrixPhase}
+        phase={skPhase}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
         reducedMotion={reducedMotion}

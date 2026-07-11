@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { HeroNavLink, LoaderGalleryHeroContent } from "@/components/loader-gallery.types";
 
-const HERO_SHADCN_INSTALL_COMMAND = "npx shadcn@latest add @dotmatrix/dotm-square-3";
+const HERO_SHADCN_INSTALL_COMMAND = "npx shadcn@latest add @spinnerkit/sk-square-3";
 
 const DEFAULT_HERO_NAV_LINKS: readonly HeroNavLink[] = [
   { label: "Introduction", href: "/getting-started/introduction" },
@@ -11,7 +11,7 @@ const DEFAULT_HERO_NAV_LINKS: readonly HeroNavLink[] = [
 
 const DEFAULT_HERO_TITLE = (
   <span className="block">
-    Dot{" "}
+    Spinnerkit{" "}
     <span
       className="hidden sm:inline-block -mx-0.5 sm:-ml-1 sm:-mr-3 rotate-5 p-0.5 sm:p-1 bg-[#dfdfdf] rounded-md sm:rounded-[22px] size-[0.95em] translate-y-1 sm:translate-y-3"
       aria-hidden="true"
@@ -26,7 +26,7 @@ const DEFAULT_HERO_TITLE = (
         priority
       />
     </span>{" "}
-    matrix loaders for every app.
+    dot-grid loaders for every app.
   </span>
 );
 

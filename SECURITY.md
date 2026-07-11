@@ -31,7 +31,7 @@ Please include:
 - An assessment of the issue and, if confirmed, a plan and timeline for a fix
 - Credit in the release notes, if you'd like it
 
-Since Dot Matrix is a client-side React component library with no server,
+Since Spinnerkit is a client-side React component library with no server,
 network, or auth surface, most reports will relate to build tooling, the
 docs site, or dependency vulnerabilities rather than the loader components
 themselves — but all reports are welcome.

@@ -70,7 +70,7 @@ export function LoaderDetailsDrawer({
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"cli" | "manual">("cli");
   const [packageManager, setPackageManager] = useState<ShadcnPackageManager>("pnpm");
-  const scopedRegistryName = "@dotmatrix";
+  const scopedRegistryName = "@spinnerkit";
   const scopedItemName = selected ? `${scopedRegistryName}/${selected.slug}` : "";
   const installCommand = selected ? shadcnRegistryAddCommand(packageManager, scopedItemName) : "";
   const demoUsageCode = selected
@@ -87,7 +87,7 @@ export function Example() {
     }
     const C = selected.componentName;
     const from = selected.slug;
-    const isSquareMatrix = from.startsWith("dotm-square-");
+    const isSquareGrid = from.startsWith("sk-square-");
     const bloomItem = {
       id: "ex-bloom" as const,
       title: "Bloom glow",
@@ -147,9 +147,9 @@ export function LayoutSlot() {
       layoutItem,
       {
         id: "ex-look" as const,
-        title: isSquareMatrix ? "Pattern & look" : "Color & look",
+        title: isSquareGrid ? "Pattern & look" : "Color & look",
         copyToken: "example-usage-look" as const,
-        code: isSquareMatrix
+        code: isSquareGrid
           ? `import { ${C} } from "@/components/ui/${from}";
 
 export function PatternAndLook() {

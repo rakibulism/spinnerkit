@@ -2,24 +2,24 @@
 
 import type { CSSProperties } from "react";
 
-import { DotMatrix3Base } from "../base/dot-matrix-3-base";
-import { useDotMatrixPhases } from "./phases";
+import { Spinnerkit3Base } from "../base/spinnerkit-3-base";
+import { useSpinnerkitPhases } from "./phases";
 import {
   diagonalWave3PathNormFromIndex,
   type DiagonalWave3Direction,
   wave3PathOpacityFromNorm
 } from "./grid-paths-3";
 import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
-import type { DotAnimationResolver, DotMatrixCommonProps } from "../types";
+import type { DotAnimationResolver, SpinnerkitCommonProps } from "../types";
 
 export function createDiagonalWave3Resolver(direction: DiagonalWave3Direction): DotAnimationResolver {
   return ({ isActive, index, reducedMotion, phase }) => {
     if (!isActive) {
-      return { className: "dmx-inactive" };
+      return { className: "sk-inactive" };
     }
 
     const path = diagonalWave3PathNormFromIndex(index, direction);
-    const style = { "--dmx-path": path } as CSSProperties;
+    const style = { "--sk-path": path } as CSSProperties;
 
     if (reducedMotion || phase === "idle") {
       return {
@@ -30,11 +30,11 @@ export function createDiagonalWave3Resolver(direction: DiagonalWave3Direction): 
       };
     }
 
-    return { className: "dmx-path-3", style };
+    return { className: "sk-path-3", style };
   };
 }
 
-type DiagonalWave3ComponentProps = DotMatrixCommonProps;
+type DiagonalWave3ComponentProps = SpinnerkitCommonProps;
 
 export function createDiagonalWave3Component(
   displayName: string,
@@ -50,19 +50,19 @@ export function createDiagonalWave3Component(
     ...rest
   }: DiagonalWave3ComponentProps) {
     const reducedMotion = usePrefersReducedMotion();
-    const { phase: matrixPhase, onMouseEnter, onMouseLeave } = useDotMatrixPhases({
+    const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
       animated: Boolean(animated && !reducedMotion),
       hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
       speed
     });
 
     return (
-      <DotMatrix3Base
+      <Spinnerkit3Base
         {...rest}
         speed={speed}
         pattern={pattern}
         animated={animated}
-        phase={matrixPhase}
+        phase={skPhase}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
         reducedMotion={reducedMotion}

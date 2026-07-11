@@ -68,14 +68,14 @@ export function remapOpacityToTriplet(
 }
 
 /** Remapped opacity where bloom begins (weakest glow); scales linearly to full bloom at 1. */
-export const DMX_BLOOM_OPACITY_MIN = 0.6;
+export const SK_BLOOM_OPACITY_MIN = 0.6;
 
 export function opacityToBloomLevel(remappedOpacity: number): number {
-  return Math.max(0, Math.min(1, (remappedOpacity - DMX_BLOOM_OPACITY_MIN) / (1 - DMX_BLOOM_OPACITY_MIN)));
+  return Math.max(0, Math.min(1, (remappedOpacity - SK_BLOOM_OPACITY_MIN) / (1 - SK_BLOOM_OPACITY_MIN)));
 }
 
 export function remappedOpacityQualifiesForBloom(remappedOpacity: number): boolean {
-  return remappedOpacity >= DMX_BLOOM_OPACITY_MIN;
+  return remappedOpacity >= SK_BLOOM_OPACITY_MIN;
 }
 
 /** Clamp `halo` to 0…1 for uniform per-dot bloom strength. */

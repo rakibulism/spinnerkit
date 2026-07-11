@@ -1,6 +1,6 @@
-import { indexToCoord3, MATRIX_SIZE_3, rowMajorIndex3 } from "./patterns-3";
+import { indexToCoord3, GRID_SIZE_3, rowMajorIndex3 } from "./patterns-3";
 
-const N = MATRIX_SIZE_3;
+const N = GRID_SIZE_3;
 const CELLS = N * N;
 const MAX_DIAGONAL = (N - 1) * 2;
 

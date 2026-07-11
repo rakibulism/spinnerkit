@@ -2,13 +2,13 @@
 
 import type { CSSProperties } from "react";
 
-import { DotMatrixBase } from "../base/dot-matrix-base";
-import { useDotMatrixPhases } from "./phases";
+import { SpinnerkitBase } from "../base/spinnerkit-base";
+import { useSpinnerkitPhases } from "./phases";
 import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
 import type {
   DotAnimationContext,
   DotAnimationResolver,
-  DotMatrixCommonProps
+  SpinnerkitCommonProps
 } from "../types";
 
 type NormFn = (ctx: Pick<DotAnimationContext, "row" | "col" | "index">) => number;
@@ -16,11 +16,11 @@ type NormFn = (ctx: Pick<DotAnimationContext, "row" | "col" | "index">) => numbe
 export function createPathWaveResolver(getPathNorm: NormFn): DotAnimationResolver {
   return ({ isActive, row, col, index, reducedMotion, phase }) => {
     if (!isActive) {
-      return { className: "dmx-inactive" };
+      return { className: "sk-inactive" };
     }
 
     const path = getPathNorm({ row, col, index });
-    const style = { "--dmx-path": path } as CSSProperties;
+    const style = { "--sk-path": path } as CSSProperties;
 
     if (reducedMotion || phase === "idle") {
       return {
@@ -31,11 +31,11 @@ export function createPathWaveResolver(getPathNorm: NormFn): DotAnimationResolve
       };
     }
 
-    return { className: "dmx-path", style };
+    return { className: "sk-path", style };
   };
 }
 
-type PathWaveComponentProps = DotMatrixCommonProps;
+type PathWaveComponentProps = SpinnerkitCommonProps;
 
 export function createPathWaveComponent(displayName: string, getPathNorm: NormFn) {
   const resolve = createPathWaveResolver(getPathNorm);
@@ -48,18 +48,18 @@ export function createPathWaveComponent(displayName: string, getPathNorm: NormFn
     ...rest
   }: PathWaveComponentProps) {
     const reducedMotion = usePrefersReducedMotion();
-    const { phase: matrixPhase, onMouseEnter, onMouseLeave } = useDotMatrixPhases({
+    const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
       animated: Boolean(animated && !reducedMotion),
       hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
       speed
     });
     return (
-      <DotMatrixBase
+      <SpinnerkitBase
         {...rest}
         speed={speed}
         pattern={pattern}
         animated={animated}
-        phase={matrixPhase}
+        phase={skPhase}
         reducedMotion={reducedMotion}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}

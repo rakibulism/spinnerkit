@@ -7,7 +7,7 @@ export interface UseCyclePhaseOptions {
   active: boolean;
   /** Loop duration in ms at speed = 1. */
   cycleMsBase: number;
-  /** Larger values shorten the loop (same convention as DotMatrixCommonProps.speed). */
+  /** Larger values shorten the loop (same convention as SpinnerkitCommonProps.speed). */
   speed?: number;
 }
 

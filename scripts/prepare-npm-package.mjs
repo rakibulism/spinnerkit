@@ -6,8 +6,8 @@ const distDir = path.join(root, "dist");
 
 const pkg = {
   name: "spinnerkit",
-  version: "1.0.0",
-  description: "55+ dependency-free dot-matrix loaders for React, built with TypeScript.",
+  version: "2.0.0",
+  description: "55+ dependency-free dot-grid loaders for React, built with TypeScript.",
   license: "MIT",
   author: "rakibulism",
   type: "module",
@@ -41,7 +41,7 @@ const pkg = {
     "loader",
     "spinner",
     "loading",
-    "dot-matrix",
+    "spinnerkit",
     "animation",
     "typescript",
     "component",
@@ -57,7 +57,7 @@ writeFileSync(path.join(distDir, "package.json"), JSON.stringify(pkg, null, 2) +
 
 const readme = `# spinnerkit
 
-55+ dependency-free dot-matrix loaders for React. Zero required runtime
+55+ dependency-free spinnerkit loaders for React. Zero required runtime
 dependencies beyond \`react\` and \`react-dom\` — no framer-motion, no CSS-in-JS.
 
 Full catalog, playground, and manual setup docs: **[spinnerkit.vercel.app](https://spinnerkit.vercel.app/)**
@@ -79,10 +79,10 @@ import "spinnerkit/styles.css";
 Then use any loader:
 
 \`\`\`tsx
-import { DotmSquare3 } from "spinnerkit";
+import { SkSquare3 } from "spinnerkit";
 
 export function Example() {
-  return <DotmSquare3 size={36} dotSize={5} pattern="full" speed={1.8} />;
+  return <SkSquare3 size={36} dotSize={5} pattern="full" speed={1.8} />;
 }
 \`\`\`
 
@@ -90,7 +90,7 @@ Prefer to own the code instead of installing a dependency? Every loader is
 also available via the [shadcn registry](https://spinnerkit.vercel.app/getting-started/usage):
 
 \`\`\`bash
-npx shadcn@latest add @dotmatrix/dotm-square-3
+npx shadcn@latest add @spinnerkit/sk-square-3
 \`\`\`
 
 ## License

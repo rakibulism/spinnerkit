@@ -9,7 +9,7 @@ labels: bug
 A clear description of what's wrong.
 
 **Loader affected (if applicable)**
-e.g. `dotm-square-3`
+e.g. `sk-square-3`
 
 **To Reproduce**
 Steps or a minimal code sample to reproduce the behavior.

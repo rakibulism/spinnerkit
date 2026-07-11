@@ -1,13 +1,13 @@
 "use client";
 
-import { ThemeMatrixIcon } from "@/components/package-manager-install-toolbar";
+import { ThemeDotGridIcon } from "@/components/package-manager-install-toolbar";
 import { useCallback, useEffect, useState } from "react";
 
 type ThemeMode = "light" | "dark";
 
-const THEME_STORAGE_KEY = "dotmatrix-theme";
+const THEME_STORAGE_KEY = "spinnerkit-theme";
 const DEFAULT_THEME: ThemeMode = "dark";
-const THEME_TRANSITION_STYLE_ID = "dotmatrix-theme-transition-styles";
+const THEME_TRANSITION_STYLE_ID = "spinnerkit-theme-transition-styles";
 
 function updateTransitionStyles(css: string) {
   const existing = document.getElementById(THEME_TRANSITION_STYLE_ID);
@@ -35,10 +35,10 @@ function createThemeTransitionCss() {
     }
 
     ::view-transition-new(root) {
-      animation-name: dotmatrix-theme-reveal;
+      animation-name: spinnerkit-theme-reveal;
     }
 
-    @keyframes dotmatrix-theme-reveal {
+    @keyframes spinnerkit-theme-reveal {
       from {
         clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
       }
@@ -104,7 +104,7 @@ export function ThemeToggle() {
       className="inline-flex w-max min-w-0 rounded-xl bg-surface p-1 text-fg-strong transition-[opacity,color] duration-150 ease-out hover:opacity-90 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring)"
     >
       <span className="flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg bg-bg p-[7px]">
-        <ThemeMatrixIcon className="size-4 sm:size-5" />
+        <ThemeDotGridIcon className="size-4 sm:size-5" />
       </span>
     </button>
   );

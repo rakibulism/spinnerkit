@@ -1,6 +1,6 @@
 "use client";
 
-export const DOT_MATRIX_COLOR_PRESETS = {
+export const SPINNERKIT_COLOR_PRESETS = {
   "solid-theme": {
     fill: "var(--color-dot-on)",
     glow: "var(--color-dot-on)"
@@ -35,9 +35,9 @@ export const DOT_MATRIX_COLOR_PRESETS = {
   }
 } as const;
 
-export type DotMatrixColorPreset = keyof typeof DOT_MATRIX_COLOR_PRESETS;
+export type SpinnerkitColorPreset = keyof typeof SPINNERKIT_COLOR_PRESETS;
 
-export function resolveDmxColorTokens(color: string, colorPreset?: DotMatrixColorPreset): {
+export function resolveSkColorTokens(color: string, colorPreset?: SpinnerkitColorPreset): {
   resolvedColor: string;
   dotFill: string;
 } {
@@ -45,7 +45,7 @@ export function resolveDmxColorTokens(color: string, colorPreset?: DotMatrixColo
     return { resolvedColor: color, dotFill: color };
   }
 
-  const preset = DOT_MATRIX_COLOR_PRESETS[colorPreset];
+  const preset = SPINNERKIT_COLOR_PRESETS[colorPreset];
   if (!preset) {
     return { resolvedColor: color, dotFill: color };
   }

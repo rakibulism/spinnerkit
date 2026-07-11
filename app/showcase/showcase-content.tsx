@@ -18,7 +18,7 @@ export function ShowcaseContent() {
                   Showcase
                 </h1>
                 <p className="max-w-[65ch] text-pretty text-sm leading-relaxed tracking-tight sm:text-2xl">
-                  Dot Matrix loaders in the wild — demos, integrations, and motion studies from the community.
+                  Spinnerkit loaders in the wild — demos, integrations, and motion studies from the community.
                 </p>
               </div>
               <nav

@@ -1,6 +1,6 @@
-import { indexToCoord, MATRIX_SIZE } from "./patterns";
+import { indexToCoord, GRID_SIZE } from "./patterns";
 
-const CENTER = Math.floor(MATRIX_SIZE / 2);
+const CENTER = Math.floor(GRID_SIZE / 2);
 const MAX_RADIUS = Math.hypot(CENTER, CENTER);
 
 export function polarAngle(index: number): number {

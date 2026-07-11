@@ -2,16 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import type { DotMatrixPhase } from "../types";
+import type { SpinnerkitPhase } from "../types";
 
-interface UseDotMatrixPhasesOptions {
+interface UseSpinnerkitPhasesOptions {
   animated?: boolean;
   hoverAnimated?: boolean;
   speed?: number;
 }
 
-interface DotMatrixPhasesResult {
-  phase: DotMatrixPhase;
+interface SpinnerkitPhasesResult {
+  phase: SpinnerkitPhase;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
 }
@@ -20,14 +20,14 @@ interface DotMatrixPhasesResult {
  * `animated` = user wants continuous loading motion (already gated by reduced motion at call sites).
  * When `hoverAnimated` is true, auto/continuous motion is off — only pointer hover runs animation.
  */
-export function useDotMatrixPhases({
+export function useSpinnerkitPhases({
   animated = false,
   hoverAnimated = false,
   speed = 1
-}: UseDotMatrixPhasesOptions): DotMatrixPhasesResult {
+}: UseSpinnerkitPhasesOptions): SpinnerkitPhasesResult {
   const safeSpeed = speed > 0 ? speed : 1;
   const autoRun = Boolean(animated && !hoverAnimated);
-  const [phase, setPhase] = useState<DotMatrixPhase>(() => (autoRun ? "loadingRipple" : "idle"));
+  const [phase, setPhase] = useState<SpinnerkitPhase>(() => (autoRun ? "loadingRipple" : "idle"));
   const timeouts = useRef<number[]>([]);
   const hoverGen = useRef(0);
 

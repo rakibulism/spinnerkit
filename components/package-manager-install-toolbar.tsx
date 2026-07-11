@@ -46,14 +46,14 @@ function dotKey(x: number, y: number) {
   return `${x},${y}`;
 }
 
-/** Euclidean ring from grid center (cell 5,5) — matches `DotMatrixIcon` ripple staggering. */
+/** Euclidean ring from grid center (cell 5,5) — matches `SpinnerkitIcon` ripple staggering. */
 function heartRippleRing(x: number, y: number): number {
   const col = (x - 2) / 2;
   const row = (y - 2) / 2;
   return Math.round(Math.hypot(row - 5, col - 5));
 }
 
-const HEART_MATRIX_ACTIVE: ReadonlyArray<readonly [number, number]> = [
+const HEART_GRID_ACTIVE: ReadonlyArray<readonly [number, number]> = [
   [8, 4],
   [10, 4],
   [14, 4],
@@ -101,13 +101,13 @@ const HEART_MATRIX_ACTIVE: ReadonlyArray<readonly [number, number]> = [
   [12, 18]
 ];
 
-export type MatrixDotIconProps = {
+export type DotGridIconProps = {
   className?: string;
   /** SVG width/height in CSS pixels. Default 18. */
   size?: number;
 };
 
-export function CopyClipboardIcon({ className, size = 18 }: MatrixDotIconProps) {
+export function CopyClipboardIcon({ className, size = 18 }: DotGridIconProps) {
   const activeDots = new Set<string>([
     // top tab (M10 2H14) + cap (M8 4V6H16V4)
     dotKey(10, 2), dotKey(12, 2), dotKey(14, 2),
@@ -151,7 +151,7 @@ export function CopyClipboardIcon({ className, size = 18 }: MatrixDotIconProps) 
   );
 }
 
-export function CheckIcon({ className, size = 18 }: MatrixDotIconProps) {
+export function CheckIcon({ className, size = 18 }: DotGridIconProps) {
   const activeDots = new Set<string>([
     // Clipboard shell
     dotKey(10, 2), dotKey(12, 2), dotKey(14, 2),
@@ -160,7 +160,7 @@ export function CheckIcon({ className, size = 18 }: MatrixDotIconProps) {
     dotKey(4, 6), dotKey(4, 8), dotKey(4, 10), dotKey(4, 12), dotKey(4, 14), dotKey(4, 16), dotKey(4, 18), dotKey(4, 20),
     dotKey(20, 6), dotKey(20, 8), dotKey(20, 10), dotKey(20, 12), dotKey(20, 14), dotKey(20, 16), dotKey(20, 18), dotKey(20, 20),
     dotKey(6, 22), dotKey(8, 22), dotKey(10, 22), dotKey(12, 22), dotKey(14, 22), dotKey(16, 22), dotKey(18, 22),
-    // Inner success pattern (dot-matrix version of provided points)
+    // Inner success pattern (spinnerkit version of provided points)
     dotKey(10, 18), dotKey(12, 16), dotKey(14, 14), dotKey(16, 12), dotKey(8, 16)
   ]);
 
@@ -195,7 +195,7 @@ export function CheckIcon({ className, size = 18 }: MatrixDotIconProps) {
   );
 }
 
-export function ThemeMatrixIcon({ className, size = 18 }: MatrixDotIconProps) {
+export function ThemeDotGridIcon({ className, size = 18 }: DotGridIconProps) {
   const activeDots = new Set<string>([
     dotKey(2, 8), dotKey(2, 10), dotKey(2, 12), dotKey(2, 14), dotKey(2, 16),
     dotKey(4, 6), dotKey(4, 8), dotKey(4, 10), dotKey(4, 12), dotKey(4, 14), dotKey(4, 16), dotKey(4, 18),
@@ -241,8 +241,8 @@ export function ThemeMatrixIcon({ className, size = 18 }: MatrixDotIconProps) {
   );
 }
 
-/** Dot-matrix home silhouette; same 24×24 grid and dot style as `ThemeMatrixIcon`. */
-export function HomeMatrixIcon({ className, size = 18 }: MatrixDotIconProps) {
+/** Dot-grid home silhouette; same 24×24 grid and dot style as `ThemeDotGridIcon`. */
+export function HomeDotGridIcon({ className, size = 18 }: DotGridIconProps) {
   const activeDots = new Set<string>([
     dotKey(16, 2),
     dotKey(16, 4),
@@ -318,12 +318,12 @@ export function HomeMatrixIcon({ className, size = 18 }: MatrixDotIconProps) {
   );
 }
 
-export function HeartMatrixIcon({ className, size = 18 }: MatrixDotIconProps) {
+export function HeartDotGridIcon({ className, size = 18 }: DotGridIconProps) {
   const reducedMotion = useReducedMotion();
   const suppressRipple = reducedMotion === true;
 
   return (
-    <span className={["dmx-root inline-flex", className].filter(Boolean).join(" ")}>
+    <span className={["sk-root inline-flex", className].filter(Boolean).join(" ")}>
       <svg
         width={size}
         height={size}
@@ -342,18 +342,18 @@ export function HeartMatrixIcon({ className, size = 18 }: MatrixDotIconProps) {
               opacity={0}
             />
           ))}
-          {HEART_MATRIX_ACTIVE.map(([x, y]) => (
+          {HEART_GRID_ACTIVE.map(([x, y]) => (
             <circle
               key={`active-${x}-${y}`}
               cx={x}
               cy={y}
               r="0.8"
               fill="currentColor"
-              className={suppressRipple ? undefined : "dmx-ripple"}
+              className={suppressRipple ? undefined : "sk-ripple"}
               style={
                 suppressRipple
                   ? undefined
-                  : ({ "--dmx-ripple-ring": heartRippleRing(x, y) } as CSSProperties)
+                  : ({ "--sk-ripple-ring": heartRippleRing(x, y) } as CSSProperties)
               }
             />
           ))}

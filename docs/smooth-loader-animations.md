@@ -1,6 +1,6 @@
-# Smooth dot-matrix loader animations
+# Smooth spinnerkit loader animations
 
-This doc describes how we keep triangle (and similar) loaders **visually smooth**—the same ideas used in **Braille Beat** (`dotm-triangle-6`) and the smoothed path/wave loaders in this repo.
+This doc describes how we keep triangle (and similar) loaders **visually smooth**—the same ideas used in **Braille Beat** (`sk-triangle-6`) and the smoothed path/wave loaders in this repo.
 
 ## 1. Drive opacity with a **continuous phase**
 
@@ -23,7 +23,7 @@ const cyclePhase = useCyclePhase({
 
 Braille Beat’s wave uses **`smoothstep01(edge0, edge1, x)`** so fills ramp gradually between 0 and 1 instead of hard thresholds.
 
-- Reuse the same helper pattern as in `dotm-triangle-6` / `dotm-triangle-9`: map a raw signal (cosine, distance, etc.) through **`smoothstep01(low, high, value)`** so the **shoulders** of the curve ease in and out.
+- Reuse the same helper pattern as in `sk-triangle-6` / `sk-triangle-9`: map a raw signal (cosine, distance, etc.) through **`smoothstep01(low, high, value)`** so the **shoulders** of the curve ease in and out.
 
 **Avoid:** squaring a cosine alone (`(0.5 + 0.5 * cos(u)) ** 2`) as the *only* shaper—it can still feel sharp at the wrong scales. Prefer **`smoothstep01` on the cosine** or combine with a wider falloff.
 
@@ -35,7 +35,7 @@ For a head moving along a closed path of `L` vertices:
 2. For each vertex index **`i`**, compute **backward distance** along the loop from `s` to `i` (wrapping mod `L`).
 3. Tail brightness: **`g = 1 - smoothstep01(0, TRAIL_SPAN, d)`** with `TRAIL_SPAN` around **3–4.5** path units for a long, soft tail.
 
-See **`dotm-triangle-13`**, **`dotm-triangle-17`**, **`dotm-triangle-20`** for the `behindAlongPath` + `smoothstep01` pattern.
+See **`sk-triangle-13`**, **`sk-triangle-17`**, **`sk-triangle-20`** for the `behindAlongPath` + `smoothstep01` pattern.
 
 ## 4. Waves on rows, columns, diagonals
 
@@ -47,7 +47,7 @@ See **`dotm-triangle-13`**, **`dotm-triangle-17`**, **`dotm-triangle-20`** for t
 
 Avoid **`floor(phase * N)`** segment switches for crossfades unless you want obvious cuts.
 
-- Prefer **continuous weights** (e.g. shifted cosines raised to a power) over several hubs, then **normalize** and blend falloffs—see **`dotm-triangle-15`** (tripod-style handoff).
+- Prefer **continuous weights** (e.g. shifted cosines raised to a power) over several hubs, then **normalize** and blend falloffs—see **`sk-triangle-15`** (tripod-style handoff).
 - Hub distance falloff: **`1 - smoothstep01(0, D_MAX, manhattan)`** reads softer than `raw * raw` cutoffs.
 
 ## 6. Polar / wedge lights (e.g. pivot ray)
@@ -57,8 +57,8 @@ Avoid **`floor(phase * N)`** segment switches for crossfades unless you want obv
 
 ## 7. Reduced motion & idle
 
-- When `matrixPhase === "idle"` or reduced motion is on, **freeze** `phase` at a stable constant so previews don’t jump.
-- Keep **`useDotMatrixPhases`** for hover/play interaction; wire `active` on the cycle hook from the same idle/reduced-motion flags as existing loaders.
+- When `skPhase === "idle"` or reduced motion is on, **freeze** `phase` at a stable constant so previews don’t jump.
+- Keep **`useSpinnerkitPhases`** for hover/play interaction; wire `active` on the cycle hook from the same idle/reduced-motion flags as existing loaders.
 
 ## 8. Registry / gallery
 
@@ -77,4 +77,4 @@ After changing a loader component:
 | Cosine “brightness”? | `smoothstep01` on cosine, or wider Gaussian |
 | Handoff between regions? | Continuous weights, not `floor(phase * N)` |
 
-Reference implementations: **`loaders/loaders/dotm-triangle-6.tsx`** (wave + smoothstep), **`dotm-triangle-9.tsx`** (cycle phase + smoothstep on ring wave), **`dotm-triangle-13.tsx`**, **`dotm-triangle-17.tsx`**, **`dotm-triangle-20.tsx`** (continuous path + soft tail).
+Reference implementations: **`loaders/loaders/sk-triangle-6.tsx`** (wave + smoothstep), **`sk-triangle-9.tsx`** (cycle phase + smoothstep on ring wave), **`sk-triangle-13.tsx`**, **`sk-triangle-17.tsx`**, **`sk-triangle-20.tsx`** (continuous path + soft tail).

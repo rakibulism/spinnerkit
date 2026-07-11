@@ -12,11 +12,11 @@ import {
 import { loaderComponentMap } from "@/lib/loader-component-map";
 import { LOADER_GALLERY_PREVIEW_PROPS } from "@/lib/loader-gallery-preview-props";
 import {
-  DotMatrixIcon,
-  type DotMatrixColorPreset,
-  type DotMatrixCommonProps,
+  SpinnerkitIcon,
+  type SpinnerkitColorPreset,
+  type SpinnerkitCommonProps,
   type DotShape,
-  type MatrixPattern
+  type DotGridPattern
 } from "@/loaders";
 
 interface PlaygroundLoaderOption {
@@ -30,7 +30,7 @@ interface PlaygroundClientProps {
   loaders: PlaygroundLoaderOption[];
 }
 
-const patternOptions: { value: MatrixPattern; label: string }[] = [
+const patternOptions: { value: DotGridPattern; label: string }[] = [
   { value: "full", label: "Full" },
   { value: "diamond", label: "Diamond" },
   { value: "outline", label: "Outline" },
@@ -102,7 +102,7 @@ function formatNumber(value: number): string {
 }
 
 export function PlaygroundClient({ initialSlug, loaders }: PlaygroundClientProps) {
-  const fallbackSlug = loaders[0]?.slug ?? "dotm-square-1";
+  const fallbackSlug = loaders[0]?.slug ?? "sk-square-1";
   const defaultSlug = loaders.some((loader) => loader.slug === initialSlug)
     ? initialSlug ?? fallbackSlug
     : fallbackSlug;
@@ -227,20 +227,20 @@ export function PlaygroundClient({ initialSlug, loaders }: PlaygroundClientProps
 
   const selectedLoader = loaders.find((loader) => loader.slug === controls.loader) ?? loaders[0];
   const SelectedLoader =
-    loaderComponentMap[selectedLoader?.slug ?? fallbackSlug] ?? loaderComponentMap[fallbackSlug] ?? DotMatrixIcon;
+    loaderComponentMap[selectedLoader?.slug ?? fallbackSlug] ?? loaderComponentMap[fallbackSlug] ?? SpinnerkitIcon;
   const customColor =
     controls.customColor.toLowerCase() === DEFAULT_THEME_COLOR
       ? "var(--color-dot-on)"
       : controls.customColor;
   const resolvedColorPreset =
-    controls.colorPreset === "custom" ? undefined : (controls.colorPreset as DotMatrixColorPreset);
-  const props: DotMatrixCommonProps = {
+    controls.colorPreset === "custom" ? undefined : (controls.colorPreset as SpinnerkitColorPreset);
+  const props: SpinnerkitCommonProps = {
     size: controls.size,
     dotSize: controls.dotSize,
     speed: controls.speed,
     color: customColor,
     ...(resolvedColorPreset ? { colorPreset: resolvedColorPreset } : {}),
-    pattern: controls.pattern as MatrixPattern,
+    pattern: controls.pattern as DotGridPattern,
     dotShape: controls.dotShape as DotShape,
     animated: controls.states.animated,
     hoverAnimated: controls.states.hoverAnimated,
@@ -269,7 +269,7 @@ export function PlaygroundClient({ initialSlug, loaders }: PlaygroundClientProps
     transformOrigin: "center center"
   } as CSSProperties;
   const snippet = useMemo(() => {
-    const componentName = selectedLoader?.componentName ?? "DotMatrixIcon";
+    const componentName = selectedLoader?.componentName ?? "SpinnerkitIcon";
     const propLines: string[] = [
       `size={${formatNumber(controls.size)}}`,
       `dotSize={${formatNumber(controls.dotSize)}}`,

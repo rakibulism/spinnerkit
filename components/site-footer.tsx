@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { HeartMatrixIcon } from "@/components/package-manager-install-toolbar";
+import { HeartDotGridIcon } from "@/components/package-manager-install-toolbar";
 
-const REPO_URL = "https://github.com/zzzzshawn/matrix";
+const REPO_URL = "https://github.com/rakibulism/spinnerkit";
 const SPONSOR_URL = "https://github.com/sponsors/zzzzshawn";
 const CREATOR_URL = "https://x.com/zzzzshawn/";
 
@@ -39,11 +39,11 @@ export function SiteFooter() {
         />
       </span>
       <span className="inline-flex items-center gap-2.5 text-3xl  absolute bottom-4 right-8 z-10">
-        <HeartMatrixIcon className="shrink-0 " size={40} />
+        <HeartDotGridIcon className="shrink-0 " size={40} />
         <a href={CREATOR_URL} target="_blank" className="">by shawn.</a>
       </span>
       <div className="flex flex-col  gap-2.5 text-xl md:text-3xl italic absolute top-8 left-8 z-10 pointer-events-auto">
-        <span className=""><span className="font-semibold text-3xl md:text-5xl">@dotmatrix</span> - v1.5.0</span>
+        <span className=""><span className="font-semibold text-3xl md:text-5xl">@spinnerkit</span> - v1.5.0</span>
         <nav
           aria-label="Documentation"
           className="flex flex-col  gap-2 pt-10 text-lg md:text-xl not-italic font-normal tracking-normal"

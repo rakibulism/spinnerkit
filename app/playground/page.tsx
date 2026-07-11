@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Playground",
-  description: "Tune Dot Matrix loader props with live DialKit controls."
+  description: "Tune Spinnerkit loader props with live DialKit controls."
 };
 
 interface PlaygroundPageProps {

@@ -1,7 +1,7 @@
-import { indexToCoord, MATRIX_SIZE, rowMajorIndex } from "./patterns";
+import { indexToCoord, GRID_SIZE, rowMajorIndex } from "./patterns";
 
-const N = MATRIX_SIZE;
-const C = Math.floor(MATRIX_SIZE / 2);
+const N = GRID_SIZE;
+const C = Math.floor(GRID_SIZE / 2);
 const CELLS = N * N;
 
 const MAX_TRBL = (N - 1) * 2;

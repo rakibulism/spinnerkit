@@ -3,14 +3,14 @@
 import { memo, useCallback, useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
 import type { LoaderCard } from "@/components/loader-details-drawer";
 import { ReducedMotionOverrideProvider } from "@/loaders/hooks/use-prefers-reduced-motion";
-import type { DotMatrixCommonProps } from "@/loaders";
+import type { SpinnerkitCommonProps } from "@/loaders";
 
 interface LoaderGalleryGridCardProps {
   item: LoaderCard;
   onSelect: (slug: string) => void;
   isAnimationEnabled: boolean;
-  PreviewComponent: ComponentType<DotMatrixCommonProps>;
-  previewProps: DotMatrixCommonProps;
+  PreviewComponent: ComponentType<SpinnerkitCommonProps>;
+  previewProps: SpinnerkitCommonProps;
   previewStyle?: CSSProperties;
   ignoreReducedMotion?: boolean;
 }

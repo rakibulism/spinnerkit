@@ -1,4 +1,4 @@
-# Contributing to Dot Matrix
+# Contributing to Spinnerkit
 
 Thanks for your interest in contributing! This guide covers how to set up the
 project, add a new loader, and submit changes.
@@ -27,7 +27,7 @@ pnpm build
 
 ## Project structure
 
-- `loaders/base/` — shared base components (`dot-matrix-base`, `dot-matrix-3-base`)
+- `loaders/base/` — shared base components (`spinnerkit-base`, `spinnerkit-3-base`)
 - `loaders/core/` — shared math, patterns, grid paths, and animation factories
 - `loaders/hooks/` — shared hooks (cycle phase, reduced motion, stepped cycle)
 - `loaders/loaders/` — individual loader components, one file per loader
@@ -56,7 +56,7 @@ pnpm build
 New loaders should:
 
 - Respect `prefers-reduced-motion` via `usePrefersReducedMotion`
-- Accept the shared `DotMatrixCommonProps` where applicable
+- Accept the shared `SpinnerkitCommonProps` where applicable
 - Avoid adding new runtime dependencies unless discussed first in an issue
 
 ## Commit and PR guidelines

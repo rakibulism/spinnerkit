@@ -4,7 +4,7 @@ import { ShowcaseContent } from "@/app/showcase/showcase-content";
 
 export const metadata: Metadata = {
   title: "Showcase",
-  description: "See Dot Matrix loaders in action."
+  description: "See Spinnerkit loaders in action."
 };
 
 export default function ShowcasePage() {

@@ -4,7 +4,7 @@ export type SiteMarkIconProps = {
   className?: string;
 };
 
-/** Inline SVG of the Dot Matrix site mark (same artwork as `app/icon.svg`). */
+/** Inline SVG of the Spinnerkit site mark (same artwork as `app/icon.svg`). */
 export function SiteMarkIcon({ className }: SiteMarkIconProps) {
   const uid = useId().replace(/:/g, "");
   const f0 = `${uid}-f0`;

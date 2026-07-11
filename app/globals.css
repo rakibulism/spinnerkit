@@ -8,7 +8,7 @@
 @import "../loaders/styles.css";
 
 @theme {
-  --color-dotmatrix: hsl(var(--dotmatrix-color, var(--dotmatrix-accent)));
+  --color-spinnerkit: hsl(var(--spinnerkit-color, var(--spinnerkit-accent)));
 
   /*
    * Bridge :root[data-theme] → Tailwind color utilities (e.g. bg-background, text-fg-dim, bg-surface).
@@ -52,11 +52,11 @@
   --font-pixel-triangle: var(--font-geist-pixel-triangle);
   --font-pixel-line: var(--font-geist-pixel-line);
 
-  --animate-dot-pulse: dot-pulse calc(900ms * var(--dmx-speed, 1)) ease-in-out infinite;
-  --animate-dot-collapse: dot-collapse calc(260ms * var(--dmx-speed, 1))
+  --animate-dot-pulse: dot-pulse calc(900ms * var(--sk-speed, 1)) ease-in-out infinite;
+  --animate-dot-collapse: dot-collapse calc(260ms * var(--sk-speed, 1))
     cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  --animate-dot-ripple: dot-ripple calc(1000ms * var(--dmx-speed, 1)) ease-in-out infinite;
-  --animate-scanline: scanline calc(1800ms * var(--dmx-speed, 1)) linear infinite;
+  --animate-dot-ripple: dot-ripple calc(1000ms * var(--sk-speed, 1)) ease-in-out infinite;
+  --animate-scanline: scanline calc(1800ms * var(--sk-speed, 1)) linear infinite;
   /* Close-button cross dots: CSS-driven so it survives parent compositing (e.g. Framer filter/blur wrappers). */
   --animate-close-cross-dot: close-cross-dot 630ms ease-in-out infinite;
 
@@ -86,7 +86,7 @@
 
   @keyframes dot-collapse {
     0% {
-      transform: translate(var(--dmx-x, 0px), var(--dmx-y, 0px));
+      transform: translate(var(--sk-x, 0px), var(--sk-y, 0px));
     }
 
     100% {
@@ -152,7 +152,7 @@
   --muted-foreground: #a1a1aa;
   --surface: #111113;
   --border: rgba(255, 255, 255, 0.1);
-  --dotmatrix-accent: 220 90% 60%;
+  --spinnerkit-accent: 220 90% 60%;
   --preset: #202020;
 
   --color-bg: #000000;
@@ -196,7 +196,7 @@
   --muted-foreground: #5e5e55;
   --surface: #eeeeec;
   --border: rgba(0, 0, 0, 0.1);
-  --dotmatrix-accent: 40 90% 40%;
+  --spinnerkit-accent: 40 90% 40%;
   --preset: #eaeaea;
 
   --color-bg: #ffffff;
