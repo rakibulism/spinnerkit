@@ -3,7 +3,7 @@ import { Spin } from "./spin";
 import type { SpinVariant } from "./spin";
 import "./App.css";
 
-const VARIANTS: SpinVariant[] = ["grid", "orbit", "ring", "spiral", "pulse", "scatter"];
+const VARIANTS: SpinVariant[] = ["grid", "orbit", "ring", "spiral", "pulse", "scatter", "matrix"];
 
 function usageSnippet(variant: SpinVariant) {
   return `<Spin variant="${variant}" size={48} speed={1.6} color="auto" interactive />`;
