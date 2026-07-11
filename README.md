@@ -28,7 +28,7 @@ When `interactive` is set: hover reverses direction, click ramps up speed, and t
 
 ## Variants
 
-Grid, Orbit, Ring, Spiral, Pulse, Scatter, Matrix (LED-style dot matrix with a brightness wave sweeping across the grid) — see the demo page (`npm run dev`) for a live grid preview with copy-paste snippets for each.
+Grid, Orbit, Ring, Spiral, Pulse, Scatter, Matrix (a diamond masked out of a 5x5 dot grid, lit by a diagonal brightness sweep) — see the demo page (`npm run dev`) for a live grid preview with copy-paste snippets for each.
 
 ## Development
 

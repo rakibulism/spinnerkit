@@ -8,8 +8,12 @@ const DEFAULT_SIZE = 48;
 const DEFAULT_SPEED = 1.6;
 const WARMUP_MULTIPLIER = 2.4;
 const WARMUP_DURATION_MS = 900;
-const MATRIX_COLS = 6;
-const MATRIX_ROWS = 3;
+const MATRIX_SIZE = 5;
+const MATRIX_CENTER = 2;
+
+function isMatrixCellActive(row: number, col: number) {
+  return Math.abs(row - MATRIX_CENTER) + Math.abs(col - MATRIX_CENTER) <= 2;
+}
 
 export function Spin({
   variant = "ring",
@@ -138,20 +142,23 @@ function SpinVariantContent({
       );
     case "matrix":
       return (
-        <div className="spin__matrix" style={{ "--cols": MATRIX_COLS } as CSSProperties}>
-          {Array.from({ length: MATRIX_COLS * MATRIX_ROWS }, (_, i) => (
-            <span
-              key={i}
-              className="spin__matrix-dot"
-              style={
-                {
-                  background: dotColor(0),
-                  "--col": i % MATRIX_COLS,
-                  "--row": Math.floor(i / MATRIX_COLS),
-                } as CSSProperties
-              }
-            />
-          ))}
+        <div className="spin__matrix" style={{ "--cols": MATRIX_SIZE } as CSSProperties}>
+          {Array.from({ length: MATRIX_SIZE * MATRIX_SIZE }, (_, i) => {
+            const row = Math.floor(i / MATRIX_SIZE);
+            const col = i % MATRIX_SIZE;
+            const active = isMatrixCellActive(row, col);
+            return (
+              <span
+                key={i}
+                className={["spin__matrix-dot", !active && "spin__matrix-dot--inactive"].filter(Boolean).join(" ")}
+                style={
+                  active
+                    ? ({ background: dotColor(0), "--diagonal": row + col } as CSSProperties)
+                    : undefined
+                }
+              />
+            );
+          })}
         </div>
       );
     default:
