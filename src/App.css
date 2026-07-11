@@ -1,0 +1,80 @@
+.demo {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+.demo__header h1 {
+  font-size: 2.25rem;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.demo__header p {
+  color: #9aa1b2;
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+.demo__grid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.demo__card {
+  background: #14161f;
+  border: 1px solid #24273a;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.demo__stage {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.demo__card h2 {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: capitalize;
+  color: #e6e8ef;
+}
+
+.demo__copy {
+  border: 1px solid #363a52;
+  background: transparent;
+  color: #c7cbe0;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.demo__copy:hover {
+  background: #1d2032;
+}
+
+.demo__code {
+  width: 100%;
+  overflow-x: auto;
+  background: #0b0c14;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  margin: 0;
+  text-align: left;
+}
+
+.demo__code code {
+  font-size: 0.72rem;
+  color: #8fd4a8;
+  white-space: pre;
+}
