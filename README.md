@@ -1,6 +1,6 @@
 # spinnerkit
 
-A motion system for spinning UI, not a single loader. One `<Spin />` component, six configurable spinning variants, no unrelated motion.
+A motion system for spinning UI, not a single loader. One `<Spin />` component, seven configurable spinning variants, no unrelated motion.
 
 ## Usage
 
@@ -14,7 +14,7 @@ import { Spin } from "./spin";
 
 | Prop          | Type                                                        | Default        |
 | ------------- | ----------------------------------------------------------- | -------------- |
-| `variant`     | `"grid" \| "orbit" \| "ring" \| "spiral" \| "pulse" \| "scatter"` | `"ring"`  |
+| `variant`     | `"grid" \| "orbit" \| "ring" \| "spiral" \| "pulse" \| "scatter" \| "matrix"` | `"ring"`  |
 | `size`        | `number` (px)                                                | `48`            |
 | `speed`       | `number` (seconds per revolution)                            | `1.6`           |
 | `direction`   | `"clockwise" \| "counter"`                                   | `"clockwise"`   |
@@ -28,7 +28,7 @@ When `interactive` is set: hover reverses direction, click ramps up speed, and t
 
 ## Variants
 
-Grid, Orbit, Ring, Spiral, Pulse, Scatter — see the demo page (`npm run dev`) for a live grid preview with copy-paste snippets for each.
+Grid, Orbit, Ring, Spiral, Pulse, Scatter, Matrix (LED-style dot matrix with a brightness wave sweeping across the grid) — see the demo page (`npm run dev`) for a live grid preview with copy-paste snippets for each.
 
 ## Development
 

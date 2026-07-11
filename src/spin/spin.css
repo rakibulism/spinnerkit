@@ -127,6 +127,21 @@
   --scatter-angle: calc(var(--i) * 60deg);
 }
 
+/* Matrix */
+.spin__matrix {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: var(--spin-gap);
+  width: 100%;
+  aspect-ratio: 2 / 1;
+}
+
+.spin__matrix-dot {
+  border-radius: 50%;
+  animation: spin-wave var(--spin-duration) var(--spin-easing) var(--spin-delay) infinite;
+  animation-delay: calc((var(--col) * 0.09s + var(--row) * 0.03s) * var(--spin-sweep));
+}
+
 @keyframes spin-rotate {
   from {
     transform: rotate(0deg);
@@ -169,6 +184,18 @@
   50% {
     transform: translate(-50%, -50%) rotate(var(--scatter-angle)) translateY(-160%) scale(1);
     opacity: 1;
+  }
+}
+
+@keyframes spin-wave {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 

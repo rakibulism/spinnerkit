@@ -1,4 +1,4 @@
-export type SpinVariant = "grid" | "orbit" | "ring" | "spiral" | "pulse" | "scatter";
+export type SpinVariant = "grid" | "orbit" | "ring" | "spiral" | "pulse" | "scatter" | "matrix";
 
 export type SpinDirection = "clockwise" | "counter";
 

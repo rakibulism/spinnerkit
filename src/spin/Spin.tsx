@@ -8,6 +8,8 @@ const DEFAULT_SIZE = 48;
 const DEFAULT_SPEED = 1.6;
 const WARMUP_MULTIPLIER = 2.4;
 const WARMUP_DURATION_MS = 900;
+const MATRIX_COLS = 6;
+const MATRIX_ROWS = 3;
 
 export function Spin({
   variant = "ring",
@@ -50,6 +52,7 @@ export function Spin({
         "--spin-delay": `${delay}s`,
         "--spin-gap": `${gap}px`,
         "--spin-direction": effectiveDirection === "clockwise" ? "normal" : "reverse",
+        "--spin-sweep": effectiveDirection === "clockwise" ? 1 : -1,
         "--spin-color": color === "auto" ? paletteColor(0) : color,
       }) as CSSProperties,
     [size, effectiveSpeed, easing, delay, gap, effectiveDirection, color],
@@ -129,6 +132,24 @@ function SpinVariantContent({
               key={i}
               className="spin__dot"
               style={{ background: dotColor(i), "--i": i } as CSSProperties}
+            />
+          ))}
+        </div>
+      );
+    case "matrix":
+      return (
+        <div className="spin__matrix" style={{ "--cols": MATRIX_COLS } as CSSProperties}>
+          {Array.from({ length: MATRIX_COLS * MATRIX_ROWS }, (_, i) => (
+            <span
+              key={i}
+              className="spin__matrix-dot"
+              style={
+                {
+                  background: dotColor(0),
+                  "--col": i % MATRIX_COLS,
+                  "--row": Math.floor(i / MATRIX_COLS),
+                } as CSSProperties
+              }
             />
           ))}
         </div>
