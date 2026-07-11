@@ -133,13 +133,18 @@
   grid-template-columns: repeat(var(--cols), 1fr);
   gap: var(--spin-gap);
   width: 100%;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 1 / 1;
 }
 
 .spin__matrix-dot {
   border-radius: 50%;
-  animation: spin-wave var(--spin-duration) var(--spin-easing) var(--spin-delay) infinite;
-  animation-delay: calc((var(--col) * 0.09s + var(--row) * 0.03s) * var(--spin-sweep));
+  animation: spin-wave var(--spin-duration) var(--spin-easing) infinite;
+  animation-delay: calc(var(--spin-delay) + var(--diagonal) * 0.12s * var(--spin-sweep));
+}
+
+.spin__matrix-dot--inactive {
+  opacity: 0;
+  animation: none;
 }
 
 @keyframes spin-rotate {
