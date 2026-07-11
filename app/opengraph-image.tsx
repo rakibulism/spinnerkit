@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "Spinnerkit — a React component library of spinner loaders you install via the shadcn registry and own as local code.";
+  "Spinnerkit — a React component library of spinner loaders you install via a shadcn-protocol registry and own as local code.";
 
 const SPOKES: ReadonlyArray<readonly [angle: number, opacity: number]> = [
   [0, 1],
@@ -79,7 +79,7 @@ export default function OpenGraphImage() {
             maxWidth: 900
           }}
         >
-          Spinner loaders for React — install via the shadcn registry, own the code.
+          Spinner loaders for React — install via a shadcn-protocol registry, own the code.
         </div>
       </div>
     ),

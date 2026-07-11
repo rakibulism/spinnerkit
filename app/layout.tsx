@@ -7,7 +7,7 @@ const siteUrl =
     : undefined;
 
 const siteDescription =
-  "Spinnerkit is an open-source React component library of spinner loaders — copy-paste primitives you install via the shadcn registry and own as local code.";
+  "Spinnerkit is an open-source React component library of spinner loaders — copy-paste primitives you install via a shadcn-protocol registry and own as local code.";
 
 const defaultTitle = "Spinnerkit — Spinner loaders for React";
 

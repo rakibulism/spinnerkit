@@ -12,26 +12,26 @@ import {
 } from "react";
 import type { BundledLanguage } from "shiki/bundle/web";
 
-export type ShadcnPackageManager = "npm" | "yarn" | "bun" | "pnpm";
+export type RegistryPackageManager = "npm" | "yarn" | "bun" | "pnpm";
 
-export const SHADCN_PACKAGE_MANAGERS: ShadcnPackageManager[] = ["npm", "yarn", "bun", "pnpm"];
+export const REGISTRY_PACKAGE_MANAGERS: RegistryPackageManager[] = ["npm", "yarn", "bun", "pnpm"];
 
 /** Match CLI / Manual dot rail in `loader-details-drawer.tsx`. */
 const PM_TAB_DOT_ROW_H = 6;
 const PM_TAB_DOT_GAP_PX = 9;
 
-export function shadcnRegistryAddCommand(pm: ShadcnPackageManager, scopedItemName: string) {
+export function registryAddCommand(pm: RegistryPackageManager, scopedItemName: string) {
   switch (pm) {
     case "npm":
-      return `npx shadcn@latest add ${scopedItemName}`;
+      return `npx rakibulism-ui@latest add ${scopedItemName}`;
     case "yarn":
-      return `yarn dlx shadcn@latest add ${scopedItemName}`;
+      return `yarn dlx rakibulism-ui@latest add ${scopedItemName}`;
     case "bun":
-      return `bunx shadcn@latest add ${scopedItemName}`;
+      return `bunx rakibulism-ui@latest add ${scopedItemName}`;
     case "pnpm":
-      return `pnpm dlx shadcn@latest add ${scopedItemName}`;
+      return `pnpm dlx rakibulism-ui@latest add ${scopedItemName}`;
     default:
-      return `npx shadcn@latest add ${scopedItemName}`;
+      return `npx rakibulism-ui@latest add ${scopedItemName}`;
   }
 }
 
@@ -49,7 +49,7 @@ export function CheckIcon({ className, size = 18 }: DotGridIconProps) {
   return <Check className={className} width={size} height={size} strokeWidth={1.75} aria-hidden />;
 }
 
-function PackageManagerTabIcon({ manager, className }: { manager: ShadcnPackageManager; className?: string }) {
+function PackageManagerTabIcon({ manager, className }: { manager: RegistryPackageManager; className?: string }) {
   const c = className ?? "size-3 shrink-0";
   switch (manager) {
     case "npm":
@@ -129,9 +129,9 @@ function MeasuredPackageManagerDotRail({
   value,
   onValueChange
 }: {
-  managers: readonly ShadcnPackageManager[];
-  value: ShadcnPackageManager;
-  onValueChange: (pm: ShadcnPackageManager) => void;
+  managers: readonly RegistryPackageManager[];
+  value: RegistryPackageManager;
+  onValueChange: (pm: RegistryPackageManager) => void;
 }) {
   const railRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -230,9 +230,9 @@ function MeasuredPackageManagerDotRail({
 }
 
 export interface PackageManagerInstallToolbarProps {
-  value: ShadcnPackageManager;
-  onValueChange: (pm: ShadcnPackageManager) => void;
-  managers?: readonly ShadcnPackageManager[];
+  value: RegistryPackageManager;
+  onValueChange: (pm: RegistryPackageManager) => void;
+  managers?: readonly RegistryPackageManager[];
   className?: string;
 }
 
@@ -527,7 +527,7 @@ export function TitledCodeCopyCard({
 export function PackageManagerInstallToolbar({
   value,
   onValueChange,
-  managers = SHADCN_PACKAGE_MANAGERS,
+  managers = REGISTRY_PACKAGE_MANAGERS,
   className
 }: PackageManagerInstallToolbarProps) {
   return (

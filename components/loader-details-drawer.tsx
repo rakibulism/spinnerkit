@@ -6,8 +6,8 @@ import { X } from "lucide-react";
 import {
   PackageManagerInstallCard,
   TitledCodeCopyCard,
-  shadcnRegistryAddCommand,
-  type ShadcnPackageManager
+  registryAddCommand,
+  type RegistryPackageManager
 } from "@/components/package-manager-install-toolbar";
 import {
   DIALOG_CODE_SCROLL_CLASS
@@ -69,10 +69,10 @@ export function LoaderDetailsDrawer({
 }: LoaderDetailsDrawerProps) {
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"cli" | "manual">("cli");
-  const [packageManager, setPackageManager] = useState<ShadcnPackageManager>("pnpm");
+  const [packageManager, setPackageManager] = useState<RegistryPackageManager>("pnpm");
   const scopedRegistryName = "@spinnerkit";
   const scopedItemName = selected ? `${scopedRegistryName}/${selected.slug}` : "";
-  const installCommand = selected ? shadcnRegistryAddCommand(packageManager, scopedItemName) : "";
+  const installCommand = selected ? registryAddCommand(packageManager, scopedItemName) : "";
   const demoUsageCode = selected
     ? `import { ${selected.componentName} } from "@/components/ui/${selected.slug}";
 

@@ -2,34 +2,20 @@ import Link from "next/link";
 
 import { ManualCodePanel } from "@/components/manual-code-panel";
 
-const initCommand = `npx shadcn@latest init`;
-
-const componentsJsonExample = `{
-  "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "default",
-  "tailwind": {
-    "css": "app/globals.css",
-    "baseColor": "neutral",
-    "cssVariables": true
-  },
-  "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components/ui",
-    "lib": "@/lib",
-    "hooks": "@/hooks"
-  },
-  "registries": {
-    "@spinnerkit": "https://spinnerkit.vercel.app/r/{name}.json"
+const aliasExample = `{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
   }
 }`;
 
-const installCommand = `npx shadcn@latest add @spinnerkit/sk-square-3`;
-const installAllCommand = `npx shadcn@latest add @spinnerkit/all`;
+const installCommand = `npx rakibulism-ui@latest add @spinnerkit/sk-square-3`;
+const installAllCommand = `npx rakibulism-ui@latest add @spinnerkit/all`;
 
 const globalsCssImportExample = `@import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @import "../components/spinnerkit-loader.css";
 @custom-variant dark (&:is(.dark *));`;
 
@@ -56,8 +42,11 @@ export default function UsagePage() {
           <p className="theme-text-muted text-xs">Usage</p>
           <h1 className="theme-text-strong text-2xl tracking-tight sm:text-3xl">Install Spinnerkit from the registry</h1>
           <p className="theme-text max-w-[72ch] text-sm leading-relaxed">
-            Spinnerkit loaders ship through a custom shadcn registry (scoped as <code className="font-mono text-[0.9em]">@spinnerkit</code>
-            {" "}in the CLI) so the install flow stays familiar: configure once, pull the items you need, then adapt each loader to your product.
+            Spinnerkit loaders ship through a shadcn-protocol registry (scoped as{" "}
+            <code className="font-mono text-[0.9em]">@spinnerkit</code>), pulled with the{" "}
+            <code className="font-mono text-[0.9em]">rakibulism-ui</code> CLI —{" "}
+            <code className="font-mono text-[0.9em]">@spinnerkit</code> is wired in as a built-in registry, so there is
+            no config step: pull the items you need, then adapt each loader to your product.
           </p>
         </header>
 
@@ -66,35 +55,18 @@ export default function UsagePage() {
           <ul className="theme-text grid gap-2 text-sm leading-relaxed">
             <li>- React app already running</li>
             <li>- Tailwind CSS configured</li>
-            <li>- `components.json` present for shadcn CLI</li>
-            <li>- path aliases aligned with your component structure</li>
+            <li>- a `@/*` path alias pointing at your project root (registry files import via `@/…`)</li>
           </ul>
           <p className="theme-text text-sm leading-relaxed">
-            If your project does not have `components.json` yet, initialize shadcn first.
+            If your project does not have that alias yet, add it to `tsconfig.json` (or `jsconfig.json`).
           </p>
-          <ManualCodePanel title="Initialize shadcn" code={initCommand} lang="bash" />
-        </section>
-
-        <section className="grid gap-3">
-          <h2 className="theme-text-strong text-lg tracking-tight">Configure the registry</h2>
-          <p className="theme-text max-w-[72ch] text-sm leading-relaxed">
-            Add the <code className="font-mono text-[0.9em]">@spinnerkit</code> entry in the{" "}
-            <code className="font-mono text-[0.9em]">registries</code> field of{" "}
-            <code className="font-mono text-[0.9em]">components.json</code> so the CLI can resolve items like{" "}
-            <code className="font-mono text-[0.9em]">@spinnerkit/sk-square-3</code>.
-          </p>
-          <ManualCodePanel
-            title="components.json"
-            code={componentsJsonExample}
-            lang="json"
-            scrollClassName="min-h-[45dvh] max-h-[60dvh] overflow-x-auto"
-          />
+          <ManualCodePanel title="tsconfig.json" code={aliasExample} lang="json" />
         </section>
 
         <section className="grid gap-3">
           <h2 className="theme-text-strong text-lg tracking-tight">Install a component</h2>
           <p className="theme-text text-sm leading-relaxed">
-            Pull any loader into your app with the shadcn CLI:
+            Pull any loader into your app with the rakibulism-ui CLI:
           </p>
           <ManualCodePanel title="Install loader" code={installCommand} lang="bash" />
           <p className="theme-text text-sm leading-relaxed">

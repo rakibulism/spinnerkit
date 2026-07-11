@@ -87,10 +87,10 @@ export function Example() {
 \`\`\`
 
 Prefer to own the code instead of installing a dependency? Every loader is
-also available via the [shadcn registry](https://spinnerkit.vercel.app/getting-started/usage):
+also available via the [shadcn-protocol registry](https://spinnerkit.vercel.app/getting-started/usage):
 
 \`\`\`bash
-npx shadcn@latest add @spinnerkit/sk-square-3
+npx rakibulism-ui@latest add @spinnerkit/sk-square-3
 \`\`\`
 
 ## License

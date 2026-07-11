@@ -10,19 +10,20 @@ export default function IntroductionPage() {
           <p className="theme-text-muted text-xs">Introduction</p>
           <h1 className="theme-text-strong text-2xl tracking-tight sm:text-3xl">Spinnerkit: dot-grid loaders that feel intentional</h1>
           <p className="theme-text max-w-[72ch] text-sm leading-relaxed">
-            Spinnerkit is a component library built around dot-grid loaders. Install from the shadcn registry
-            and ship loading states that feel designed, lightweight, and easy to maintain. The collection
-            stays focused: expressive loading primitives for modern React interfaces without a full design
-            framework.
+            Spinnerkit is a component library built around dot-grid loaders. Install from the shadcn-protocol
+            registry via the rakibulism-ui CLI and ship loading states that feel designed, lightweight, and
+            easy to maintain. The collection stays focused: expressive loading primitives for modern React
+            interfaces without a full design framework.
           </p>
         </header>
 
         <section className="grid gap-3">
           <h2 className="theme-text-strong text-lg tracking-tight">What this project is</h2>
           <p className="theme-text max-w-[72ch] text-sm leading-relaxed">
-            Spinnerkit follows the same install model many teams already use with shadcn: pull a component into
-            your codebase, then edit it like local code. The collection stays compact on purpose so loaders
-            can blend into your existing UI language instead of forcing a separate aesthetic.
+            Spinnerkit follows the same shadcn-protocol install model many teams already know: pull a
+            component into your codebase, then edit it like local code. The collection stays compact on
+            purpose so loaders can blend into your existing UI language instead of forcing a separate
+            aesthetic.
           </p>
         </section>
 
@@ -39,9 +40,9 @@ export default function IntroductionPage() {
         <section className="grid gap-3">
           <h2 className="theme-text-strong text-lg tracking-tight">How it fits your stack</h2>
           <p className="theme-text max-w-[72ch] text-sm leading-relaxed">
-            The setup works best in React apps already using Tailwind CSS with a shadcn-compatible
-            `components.json`. In that environment, onboarding is short: add the registry, install a
-            loader, and style it to match your product.
+            The setup works best in React apps already using Tailwind CSS with a `@/*` path alias configured.
+            In that environment, onboarding is short: run the install command, and style the loader to match
+            your product — no registry config required, `@spinnerkit` is built in.
           </p>
         </section>
 
