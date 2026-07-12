@@ -80,6 +80,23 @@ function resolvePreviewProps(slug: string, overrides?: LoaderPreviewOverrideMap)
   return override ? { ...base, ...override } : base;
 }
 
+type MotionVariant = "dots" | "spin";
+
+const MOTION_VARIANTS: ReadonlyArray<{ id: MotionVariant; label: string }> = [
+  { id: "dots", label: "Dots" },
+  { id: "spin", label: "Spin" }
+];
+
+/** Spin variant only applies to the original dot-grid families (Neon Drift onward) — not the
+ * orbit/necklace/bar loaders, whose dots already move on their own. */
+function supportsSpinVariant(slug: string): boolean {
+  return !(
+    slug.startsWith("sk-orbit-") ||
+    slug.startsWith("sk-necklace-") ||
+    slug.startsWith("sk-bar-")
+  );
+}
+
 export function LoaderGallery({
   items,
   heroContent,
@@ -92,6 +109,7 @@ export function LoaderGallery({
   const [activeExampleId, setActiveExampleId] = useState<ExamplePreviewId | null>(null);
   const [activeColorPresetId, setActiveColorPresetId] = useState<string>(HOMEPAGE_COLOR_PRESETS[0].id);
   const [hoveredColorPresetId, setHoveredColorPresetId] = useState<string | null>(null);
+  const [motionVariant, setMotionVariant] = useState<MotionVariant>("dots");
   const reduceMotion = useReducedMotion();
   const handleSelectSlug = useCallback((slug: string) => {
     setSelectedSlug(slug);
@@ -130,7 +148,10 @@ export function LoaderGallery({
     const SelectedComponent = loaderComponentMap[selected.slug] ?? SpinnerkitIcon;
     const base: SpinnerkitCommonProps = {
       ...resolvePreviewProps(selected.slug, previewPropsOverrides),
-      colorPreset: activeColorPreset.id as SpinnerkitColorPreset
+      colorPreset: activeColorPreset.id as SpinnerkitColorPreset,
+      ...(motionVariant === "spin" && supportsSpinVariant(selected.slug)
+        ? { className: "sk-spin-variant" }
+        : {})
     };
     const detailSize = base.size ?? 30;
     const detailDotSize = base.dotSize ?? 4;
@@ -195,7 +216,7 @@ export function LoaderGallery({
         />
       </ReducedMotionOverrideProvider>
     );
-  }, [selected, activeExampleId, previewPropsOverrides, detailPreviewScale, detailPreviewDotBoost, activeColorPreset.id]);
+  }, [selected, activeExampleId, previewPropsOverrides, detailPreviewScale, detailPreviewDotBoost, activeColorPreset.id, motionVariant]);
 
   return (
     <main
@@ -219,46 +240,81 @@ export function LoaderGallery({
         </div>
       </section>
 
-      <section className="">
-        <p className="theme-text-dim mb-3 text-xs font-medium tracking-wide uppercase">Preview color</p>
-        <LayoutGroup id="homepage-color-presets">
-          <div className="flex items-center gap-0">
-            {HOMEPAGE_COLOR_PRESETS.map((preset) => {
-              const active = preset.id === activeColorPreset.id;
-              const highlight =
-                hoveredColorPresetId !== null ? hoveredColorPresetId === preset.id : active;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => setActiveColorPresetId(preset.id)}
-                  onMouseEnter={() => setHoveredColorPresetId(preset.id)}
-                  onMouseLeave={() => setHoveredColorPresetId(null)}
-                  aria-label={`Use ${preset.label} preset`}
-                  aria-pressed={active}
-                  className="relative inline-flex items-center justify-center rounded-lg p-2"
-                >
-                  {highlight ? (
-                    <motion.span
-                      layoutId="homepage-color-preset-highlight"
-                      className="absolute inset-0 rounded-lg bg-preset"
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 520, damping: 38 }
-                      }
+      <section className="flex flex-wrap items-start justify-between gap-x-10 gap-y-6">
+        <div>
+          <p className="theme-text-dim mb-3 text-xs font-medium tracking-wide uppercase">Preview color</p>
+          <LayoutGroup id="homepage-color-presets">
+            <div className="flex items-center gap-0">
+              {HOMEPAGE_COLOR_PRESETS.map((preset) => {
+                const active = preset.id === activeColorPreset.id;
+                const highlight =
+                  hoveredColorPresetId !== null ? hoveredColorPresetId === preset.id : active;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => setActiveColorPresetId(preset.id)}
+                    onMouseEnter={() => setHoveredColorPresetId(preset.id)}
+                    onMouseLeave={() => setHoveredColorPresetId(null)}
+                    aria-label={`Use ${preset.label} preset`}
+                    aria-pressed={active}
+                    className="relative inline-flex items-center justify-center rounded-lg p-2"
+                  >
+                    {highlight ? (
+                      <motion.span
+                        layoutId="homepage-color-preset-highlight"
+                        className="absolute inset-0 rounded-lg bg-preset"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 520, damping: 38 }
+                        }
+                      />
+                    ) : null}
+                    <span
+                      className="relative z-10 size-5 lg:size-7 rounded-full border border-white/20"
+                      style={{ background: preset.swatch }}
+                      aria-hidden="true"
                     />
-                  ) : null}
-                  <span
-                    className="relative z-10 size-5 lg:size-7 rounded-full border border-white/20"
-                    style={{ background: preset.swatch }}
-                    aria-hidden="true"
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </LayoutGroup>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
+        </div>
+
+        <div>
+          <p className="theme-text-dim mb-3 text-xs font-medium tracking-wide uppercase">Motion style</p>
+          <LayoutGroup id="homepage-motion-variant">
+            <div className="inline-flex items-center gap-1 rounded-full border border-border-soft bg-surface-soft p-1">
+              {MOTION_VARIANTS.map((variant) => {
+                const active = variant.id === motionVariant;
+                return (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    onClick={() => setMotionVariant(variant.id)}
+                    aria-pressed={active}
+                    className={`relative rounded-full px-3 py-1 text-xs font-medium sm:text-sm ${active ? "theme-text-strong" : "theme-text-dim"}`}
+                  >
+                    {active ? (
+                      <motion.span
+                        layoutId="homepage-motion-variant-highlight"
+                        className="absolute inset-0 rounded-full bg-bg"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 520, damping: 38 }
+                        }
+                      />
+                    ) : null}
+                    <span className="relative z-10">{variant.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
+        </div>
       </section>
 
       <section
@@ -274,7 +330,10 @@ export function LoaderGallery({
             PreviewComponent={loaderComponentMap[item.slug] ?? SpinnerkitIcon}
             previewProps={{
               ...resolvePreviewProps(item.slug, previewPropsOverrides),
-              colorPreset: activeColorPreset.id as SpinnerkitColorPreset
+              colorPreset: activeColorPreset.id as SpinnerkitColorPreset,
+              ...(motionVariant === "spin" && supportsSpinVariant(item.slug)
+                ? { className: "sk-spin-variant" }
+                : {})
             }}
             ignoreReducedMotion
           />
