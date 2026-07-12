@@ -10,6 +10,45 @@ export interface LoaderRegistryEntry {
 
 export const loaderRegistry: LoaderRegistryEntry[] = [
   {
+    slug: "sk-orbit-1",
+    title: "Satellite Pair",
+    description:
+      "Two comet-tailed satellites physically orbit a static center point at different radii and opposite directions — the only loader whose dots translate instead of flickering in place.",
+    componentName: "SkOrbit1",
+    fileName: "sk-orbit-1.tsx",
+    dependencies: [],
+    motionOptional: false
+  },
+  {
+    slug: "sk-orbit-2",
+    title: "Binary Star",
+    description:
+      "Two large dots orbit a dim center exactly 180° apart on a shared radius, like a binary star system.",
+    componentName: "SkOrbit2",
+    fileName: "sk-orbit-2.tsx",
+    dependencies: [],
+    motionOptional: false
+  },
+  {
+    slug: "sk-necklace-1",
+    title: "Halo Chase",
+    description:
+      "Fourteen dots evenly spaced on a true circle (not a masked square grid) with a single bright head chasing around the perimeter and a fading tail.",
+    componentName: "SkNecklace1",
+    fileName: "sk-necklace-1.tsx",
+    dependencies: [],
+    motionOptional: false
+  },
+  {
+    slug: "sk-bar-1",
+    title: "Pulse Line",
+    description: "A single row of dots with a bright band that ping-pongs from end to end.",
+    componentName: "SkBar1",
+    fileName: "sk-bar-1.tsx",
+    dependencies: [],
+    motionOptional: false
+  },
+  {
     slug: "sk-square-1",
     title: "Neon Drift",
     description: "Same ripple family as the icon, with a wave that sweeps from the top-right toward the bottom-left.",

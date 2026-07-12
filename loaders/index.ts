@@ -9,6 +9,15 @@ export type { SpinnerkitColorPreset } from "./core/color-presets";
 export { SpinnerkitIcon } from "./loaders/spinnerkit-icon";
 export type { SpinnerkitIconProps } from "./loaders/spinnerkit-icon";
 
+export { SkOrbit1 } from "./loaders/sk-orbit-1";
+export type { SkOrbit1Props } from "./loaders/sk-orbit-1";
+export { SkOrbit2 } from "./loaders/sk-orbit-2";
+export type { SkOrbit2Props } from "./loaders/sk-orbit-2";
+export { SkNecklace1 } from "./loaders/sk-necklace-1";
+export type { SkNecklace1Props } from "./loaders/sk-necklace-1";
+export { SkBar1 } from "./loaders/sk-bar-1";
+export type { SkBar1Props } from "./loaders/sk-bar-1";
+
 export { SkSquare1 } from "./loaders/sk-square-1";
 export type { SkSquare1Props } from "./loaders/sk-square-1";
 export { SkSquare2 } from "./loaders/sk-square-2";

@@ -1,6 +1,10 @@
 import type { SpinnerkitCommonProps } from "@/loaders";
 
 export const LOADER_GALLERY_PREVIEW_PROPS: Record<string, SpinnerkitCommonProps> = {
+  "sk-orbit-1": { size: 36, dotSize: 4, animated: true, speed: 1.3 },
+  "sk-orbit-2": { size: 36, dotSize: 4, animated: true, speed: 1 },
+  "sk-necklace-1": { size: 36, dotSize: 4, animated: true, speed: 1.5 },
+  "sk-bar-1": { size: 36, dotSize: 5, animated: true, speed: 1.4 },
   "sk-square-1": { size: 36, dotSize: 5, pattern: "full", animated: true, speed: 1.1 },
   "sk-square-2": { size: 36, dotSize: 5, pattern: "full", animated: true, speed: 1.15 },
   "sk-square-3": { size: 36, dotSize: 5, pattern: "full", animated: true, speed: 1.35 },

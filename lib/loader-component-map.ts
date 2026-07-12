@@ -1,5 +1,9 @@
 import {
   SpinnerkitIcon,
+  SkOrbit1,
+  SkOrbit2,
+  SkNecklace1,
+  SkBar1,
   SkCircular1,
   SkCircular10,
   SkCircular11,
@@ -97,6 +101,10 @@ import type { ComponentType } from "react";
 export type LoaderPreviewComponent = ComponentType<SpinnerkitCommonProps>;
 
 export const loaderComponentMap: Record<string, LoaderPreviewComponent> = {
+  "sk-orbit-1": SkOrbit1,
+  "sk-orbit-2": SkOrbit2,
+  "sk-necklace-1": SkNecklace1,
+  "sk-bar-1": SkBar1,
   "sk-square-1": SkSquare1,
   "sk-square-2": SkSquare2,
   "sk-square-3": SkSquare3,

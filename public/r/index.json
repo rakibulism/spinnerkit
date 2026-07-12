@@ -1,5 +1,41 @@
 [
   {
+    "name": "sk-orbit-1",
+    "type": "registry:ui",
+    "title": "Satellite Pair",
+    "description": "Two comet-tailed satellites physically orbit a static center point at different radii and opposite directions — the only loader whose dots translate instead of flickering in place.",
+    "dependencies": [],
+    "registryDependencies": [],
+    "url": "/r/sk-orbit-1.json"
+  },
+  {
+    "name": "sk-orbit-2",
+    "type": "registry:ui",
+    "title": "Binary Star",
+    "description": "Two large dots orbit a dim center exactly 180° apart on a shared radius, like a binary star system.",
+    "dependencies": [],
+    "registryDependencies": [],
+    "url": "/r/sk-orbit-2.json"
+  },
+  {
+    "name": "sk-necklace-1",
+    "type": "registry:ui",
+    "title": "Halo Chase",
+    "description": "Fourteen dots evenly spaced on a true circle (not a masked square grid) with a single bright head chasing around the perimeter and a fading tail.",
+    "dependencies": [],
+    "registryDependencies": [],
+    "url": "/r/sk-necklace-1.json"
+  },
+  {
+    "name": "sk-bar-1",
+    "type": "registry:ui",
+    "title": "Pulse Line",
+    "description": "A single row of dots with a bright band that ping-pongs from end to end.",
+    "dependencies": [],
+    "registryDependencies": [],
+    "url": "/r/sk-bar-1.json"
+  },
+  {
     "name": "sk-square-1",
     "type": "registry:ui",
     "title": "Neon Drift",
