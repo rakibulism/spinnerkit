@@ -5,6 +5,7 @@ import { useMemo, type CSSProperties } from "react";
 import { cx } from "../core/cx";
 import { skBloomHaloSpreadClass, skBloomRootActive, skDotBloomParts } from "../core/sk-dot-bloom";
 import { getGrid5Layout, resolveSkBoxOuterDim } from "../core/grid-layout";
+import { styleNumber, styleOpacity, stylePx } from "../core/hydration-inline-style";
 import { remapOpacityToTriplet } from "../core/opacity-triplet";
 import { resolveSkColorTokens } from "../core/color-presets";
 import {
@@ -116,13 +117,13 @@ export function SpinnerkitBase({
         const baseStyle = {
           width: dotSize,
           height: dotSize,
-          "--sk-distance": distance,
+          "--sk-distance": styleNumber(distance),
           "--sk-row": row,
           "--sk-col": col,
-          "--sk-x": `${deltaX}px`,
-          "--sk-y": `${deltaY}px`,
-          "--sk-angle": angle,
-          "--sk-radius": radiusNormalizedValue,
+          "--sk-x": stylePx(deltaX),
+          "--sk-y": stylePx(deltaY),
+          "--sk-angle": styleNumber(angle),
+          "--sk-radius": styleNumber(radiusNormalizedValue),
           "--sk-manhattan": manhattan
         } as CSSProperties;
 
@@ -175,7 +176,7 @@ export function SpinnerkitBase({
         const rawOpacity = resolvedStyle.opacity;
         if (typeof rawOpacity === "number") {
           const remappedOpacity = remapOpacityToTriplet(rawOpacity, ob, om, op);
-          resolvedStyle.opacity = remappedOpacity;
+          resolvedStyle.opacity = styleOpacity(remappedOpacity);
           const parts = skDotBloomParts(true, rawOpacity, bloom, halo, ob, om, op);
           (resolvedStyle as CSSProperties & { "--sk-bloom-level"?: number })["--sk-bloom-level"] = parts.level;
           isBloomDot = parts.bloomDot;

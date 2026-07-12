@@ -521,11 +521,18 @@ export function isWithinCircularMask(row: number, col: number): boolean {
 }
 
 export function stylePx(n: number): string {
-  return `${n}px`;
+  // Round before stringifying so long irrational values (e.g. trig-computed positions) can't
+  // serialize to a different number of significant digits on the server vs. the client.
+  return `${Math.round(n * 1e3) / 1e3}px`;
 }
 
 export function styleOpacity(opacity: number): number {
   return Math.round(opacity * 1e6) / 1e6;
+}
+
+/** Same rounding as `styleOpacity`, for any other numeric CSS custom property (angle, radius, distance…). */
+export function styleNumber(n: number): number {
+  return Math.round(n * 1e6) / 1e6;
 }
 
 const SOURCE_BASE_OPACITY = 0.08;
@@ -781,7 +788,7 @@ export function SpinnerkitBase({
       const rawOpacity = stylePatch?.opacity;
       if (stylePatch != null && typeof rawOpacity === "number") {
         const remappedOpacity = remapOpacityToTriplet(rawOpacity, ob, om, op);
-        stylePatch = { ...stylePatch, opacity: remappedOpacity };
+        stylePatch = { ...stylePatch, opacity: styleOpacity(remappedOpacity) };
         const parts = skDotBloomParts(true, rawOpacity, bloom, halo, ob, om, op);
         (stylePatch as CSSProperties & { "--sk-bloom-level"?: number })["--sk-bloom-level"] = parts.level;
         isBloomDot = parts.bloomDot;
@@ -800,13 +807,13 @@ export function SpinnerkitBase({
     const dotStyle = {
       width: dotSize,
       height: dotSize,
-      "--sk-distance": distance,
+      "--sk-distance": styleNumber(distance),
       "--sk-row": row,
       "--sk-col": col,
-      "--sk-x": `${deltaX}px`,
-      "--sk-y": `${deltaY}px`,
-      "--sk-angle": angle,
-      "--sk-radius": radiusNormalizedValue,
+      "--sk-x": stylePx(deltaX),
+      "--sk-y": stylePx(deltaY),
+      "--sk-angle": styleNumber(angle),
+      "--sk-radius": styleNumber(radiusNormalizedValue),
       "--sk-manhattan": manhattan,
       ...stylePatch,
       ...(!isActive
@@ -1259,7 +1266,7 @@ export function Spinnerkit3Base({
       const rawOpacity = stylePatch?.opacity;
       if (stylePatch != null && typeof rawOpacity === "number") {
         const remappedOpacity = remapOpacityToTriplet(rawOpacity, ob, om, op);
-        stylePatch = { ...stylePatch, opacity: remappedOpacity };
+        stylePatch = { ...stylePatch, opacity: styleOpacity(remappedOpacity) };
         const parts = skDotBloomParts(true, rawOpacity, bloom, halo, ob, om, op);
         (stylePatch as CSSProperties & { "--sk-bloom-level"?: number })["--sk-bloom-level"] = parts.level;
         isBloomDot = parts.bloomDot;
@@ -1278,13 +1285,13 @@ export function Spinnerkit3Base({
     const dotStyle = {
       width: dotSize,
       height: dotSize,
-      "--sk-distance": distance,
+      "--sk-distance": styleNumber(distance),
       "--sk-row": row,
       "--sk-col": col,
-      "--sk-x": `${deltaX}px`,
-      "--sk-y": `${deltaY}px`,
-      "--sk-angle": angle,
-      "--sk-radius": radiusNormalizedValue,
+      "--sk-x": stylePx(deltaX),
+      "--sk-y": stylePx(deltaY),
+      "--sk-angle": styleNumber(angle),
+      "--sk-radius": styleNumber(radiusNormalizedValue),
       "--sk-manhattan": manhattan,
       ...stylePatch,
       ...(!isActive
