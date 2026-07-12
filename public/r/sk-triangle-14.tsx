@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { cx } from "@/components/ui/spinnerkit-core";
+import { triangleSpinOpacity } from "@/components/ui/spinnerkit-core";
 import { resolveSkColorTokens } from "@/components/ui/spinnerkit-core";
 import { useSpinnerkitPhases } from "@/components/ui/spinnerkit-hooks";
 import { styleOpacity, stylePx } from "@/components/ui/spinnerkit-core";
@@ -86,7 +87,8 @@ export function SkTriangle14({
   cellPadding,
   opacityBase,
   opacityMid,
-  opacityPeak
+  opacityPeak,
+  spinVariant = false
 }: SkTriangle14Props) {
   const reducedMotion = usePrefersReducedMotion();
   const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
@@ -94,6 +96,12 @@ export function SkTriangle14({
     hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
     speed
   });
+  const spinCyclePhase = useCyclePhase({
+    active: spinVariant && !reducedMotion && skPhase !== "idle",
+    cycleMsBase: 1800,
+    speed
+  });
+  const spinSweepAngle = (reducedMotion || skPhase === "idle" ? 0 : spinCyclePhase) * Math.PI * 2;
   const cycleActive = !reducedMotion && skPhase !== "idle";
   const cyclePhase = useCyclePhase({
     active: cycleActive,
@@ -138,8 +146,11 @@ export function SkTriangle14({
           const isActive = isWithinTriangleMask(row, col);
 
           const phase = reducedMotion || skPhase === "idle" ? 0.12 : cyclePhase;
-          const opacity = isActive ? opacityForCell(row, col, phase) : 0;
+          let opacity = isActive ? opacityForCell(row, col, phase) : 0;
 
+                    if (spinVariant && isActive) {
+                      opacity = triangleSpinOpacity(row, col, spinSweepAngle);
+                    }
                     const skBloom = skDotBloomParts(isActive, opacity, bloom, halo, opacityBase, opacityMid, opacityPeak);
 
           return (

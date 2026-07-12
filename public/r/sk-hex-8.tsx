@@ -7,8 +7,10 @@ import { resolveSkColorTokens } from "@/components/ui/spinnerkit-core";
 import { styleOpacity, stylePx } from "@/components/ui/spinnerkit-core";
 import { remapOpacityToTriplet } from "@/components/ui/spinnerkit-core";
 import { skBloomHaloSpreadClass, skBloomRootActive, skDotBloomParts } from "@/components/ui/spinnerkit-core";
+import { hexSpinOpacity } from "@/components/ui/spinnerkit-core";
 import { getPatternIndexes } from "@/components/ui/spinnerkit-core";
 import { useSpinnerkitPhases } from "@/components/ui/spinnerkit-hooks";
+import { useCyclePhase } from "@/components/ui/spinnerkit-hooks";
 import { useSteppedCycle } from "@/components/ui/spinnerkit-hooks";
 import { usePrefersReducedMotion } from "@/components/ui/spinnerkit-hooks";
 import type { SpinnerkitCommonProps } from "@/components/ui/spinnerkit-core";
@@ -57,12 +59,15 @@ export function SkHex8({
   minSize,
   opacityBase,
   opacityMid,
-  opacityPeak
+  opacityPeak,
+  spinVariant = false
 }: SkHex8Props) {
   const reducedMotion = usePrefersReducedMotion();
   const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({ animated: Boolean(animated && !reducedMotion), hoverAnimated: Boolean(hoverAnimated && !reducedMotion), speed });
   const step = useSteppedCycle({ active: !reducedMotion && skPhase !== "idle", cycleMsBase: 1400, steps: FRAMES.length, speed });
   const frame = FRAMES[reducedMotion || skPhase === "idle" ? 0 : step] ?? FRAMES[0]!;
+  const spinCyclePhase = useCyclePhase({ active: spinVariant && !reducedMotion && skPhase !== "idle", cycleMsBase: 1800, speed });
+  const spinSweepAngle = (reducedMotion || skPhase === "idle" ? 0 : spinCyclePhase) * Math.PI * 2;
   const gap = cellPadding ?? Math.max(1, Math.floor((size - dotSize * ROW_COUNTS[2]) / (ROW_COUNTS[2] - 1)));
   const colPitch = dotSize + gap;
   const rowGap = Math.max(1, colPitch * HEX_ROW_PITCH_RATIO - dotSize);
@@ -88,7 +93,11 @@ export function SkHex8({
             {Array.from({ length: count }).map((_, col) => {
               const tone = frame[`${row},${col}`];
               const isActive = activePatternIndexes.includes(hexPatternIndex(row, count, col));
-              const opacity = isActive ? tone === "x" ? HIGH_OPACITY : tone === "o" ? MID_OPACITY : BASE_OPACITY : 0;
+              const opacity = isActive
+                ? spinVariant
+                  ? hexSpinOpacity(row, col, spinSweepAngle)
+                  : tone === "x" ? HIGH_OPACITY : tone === "o" ? MID_OPACITY : BASE_OPACITY
+                : 0;
               const skBloom = skDotBloomParts(isActive, opacity, bloom, halo, ob, om, op);
               return <span key={`${row},${col}`} aria-hidden="true" className={cx("sk-dot", !isActive && "sk-inactive", skBloom.bloomDot && "sk-bloom-dot", dotClassName)} style={{ width: stylePx(dotSize), height: stylePx(dotSize), opacity: styleOpacity(remapOpacityToTriplet(opacity, ob, om, op)),
                     ["--sk-bloom-level" as const]: skBloom.level, transition: "opacity 160ms ease-out" } as CSSProperties} />;

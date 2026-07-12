@@ -1198,24 +1198,6 @@
   }
 }
 
-/*
- * Global "Spin" motion variant — a whole-shape rotation layered on top of any
- * existing loader's own dot choreography, toggled site-wide via the gallery's
- * Dots/Spin control rather than per-loader code. Applied as an extra class on
- * the root, so it works for every square/circular/hex/triangle/3×3 loader
- * without touching their individual implementations.
- */
-@keyframes sk-root-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.sk-spin-variant {
-  transform-origin: center;
-  animation: sk-root-spin calc(1400ms * var(--sk-speed, 1)) linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sk-dot,
   .sk-ripple,
@@ -1239,8 +1221,7 @@
   .sk-middle-snake,
   .sk-square9-bit,
   .sk-square6-col-snake,
-  .sk-circular2-ring,
-  .sk-spin-variant {
+  .sk-circular2-ring {
     animation: none !important;
     transition: none !important;
   }

@@ -9,6 +9,7 @@ import { remapOpacityToTriplet } from "@/components/ui/spinnerkit-core";
 import { skBloomHaloSpreadClass, skBloomRootActive, skDotBloomParts } from "@/components/ui/spinnerkit-core";
 import { getPatternIndexes } from "@/components/ui/spinnerkit-core";
 import { useSpinnerkitPhases } from "@/components/ui/spinnerkit-hooks";
+import { hexSpinOpacity } from "@/components/ui/spinnerkit-core";
 import { useCyclePhase } from "@/components/ui/spinnerkit-hooks";
 import { usePrefersReducedMotion } from "@/components/ui/spinnerkit-hooks";
 import type { SpinnerkitCommonProps } from "@/components/ui/spinnerkit-core";
@@ -88,7 +89,8 @@ export function SkHex9({
   minSize,
   opacityBase,
   opacityMid,
-  opacityPeak
+  opacityPeak,
+  spinVariant = false
 }: SkHex9Props) {
   const reducedMotion = usePrefersReducedMotion();
   const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
@@ -115,6 +117,7 @@ export function SkHex9({
   const om = clamp01(opacityMid);
   const op = clamp01(opacityPeak);
   const phase = reducedMotion || skPhase === "idle" ? 0.1 : cyclePhase;
+  const spinSweepAngle = (reducedMotion || skPhase === "idle" ? 0 : cyclePhase) * Math.PI * 2;
   const activePatternIndexes = getPatternIndexes(pattern);
   const { resolvedColor, dotFill } = resolveSkColorTokens(color, colorPreset);
   const gridStyle = {
@@ -147,7 +150,11 @@ export function SkHex9({
           <div key={row} style={{ display: "flex", justifyContent: "center", gap: stylePx(gap) }}>
             {Array.from({ length: count }).map((_, col) => {
               const isActive = activePatternIndexes.includes(hexPatternIndex(row, count, col));
-              const opacity = isActive ? opacityForCell(row, col, phase) : 0;
+              const opacity = isActive
+                ? spinVariant
+                  ? hexSpinOpacity(row, col, spinSweepAngle)
+                  : opacityForCell(row, col, phase)
+                : 0;
               const skBloom = skDotBloomParts(isActive, opacity, bloom, halo, ob, om, op);
               return <span key={`${row},${col}`} aria-hidden="true" className={cx("sk-dot", !isActive && "sk-inactive", skBloom.bloomDot && "sk-bloom-dot", dotClassName)} style={{ width: stylePx(dotSize), height: stylePx(dotSize), opacity: styleOpacity(remapOpacityToTriplet(opacity, ob, om, op)),
                     ["--sk-bloom-level" as const]: skBloom.level } as CSSProperties} />;

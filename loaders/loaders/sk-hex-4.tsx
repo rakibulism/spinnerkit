@@ -9,6 +9,7 @@ import { remapOpacityToTriplet } from "../core/opacity-triplet";
 import { skBloomRootActive, skDotBloomParts } from "../core/sk-dot-bloom";
 import { getPatternIndexes } from "../core/patterns";
 import { useSpinnerkitPhases } from "../core/phases";
+import { hexSpinOpacity } from "../core/hex-spin";
 import { useCyclePhase } from "../hooks/use-cycle-phase";
 import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
 import type { SpinnerkitCommonProps } from "../types";
@@ -125,7 +126,8 @@ export function SkHex4({
   minSize,
   opacityBase,
   opacityMid,
-  opacityPeak
+  opacityPeak,
+  spinVariant = false
 }: SkHex4Props) {
   const reducedMotion = usePrefersReducedMotion();
   const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
@@ -153,6 +155,7 @@ export function SkHex4({
   const om = clamp01(opacityMid);
   const op = clamp01(opacityPeak);
   const phase = reducedMotion || skPhase === "idle" ? 0.12 : cyclePhase;
+  const spinSweepAngle = (reducedMotion || skPhase === "idle" ? 0 : cyclePhase) * Math.PI * 2;
   const activePatternIndexes = getPatternIndexes(pattern);
   const { resolvedColor, dotFill } = resolveSkColorTokens(color, colorPreset);
   const gridStyle = {
@@ -198,7 +201,11 @@ export function SkHex4({
           <div key={row} style={{ display: "flex", justifyContent: "center", gap: stylePx(gap) }}>
             {Array.from({ length: count }).map((_, col) => {
               const isActive = activePatternIndexes.includes(hexPatternIndex(row, count, col));
-              const opacity = isActive ? opacityForCell(row, col, phase) : 0;
+              const opacity = isActive
+                ? spinVariant
+                  ? hexSpinOpacity(row, col, spinSweepAngle)
+                  : opacityForCell(row, col, phase)
+                : 0;
 
                         const skBloom = skDotBloomParts(isActive, opacity, bloom, halo, ob, om, op);
 

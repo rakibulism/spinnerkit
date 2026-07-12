@@ -8,6 +8,8 @@ import { getGrid3Layout } from "../core/grid-layout-3";
 import { styleNumber, styleOpacity, stylePx } from "../core/hydration-inline-style";
 import { remapOpacityToTriplet } from "../core/opacity-triplet";
 import { resolveSkColorTokens } from "../core/color-presets";
+import { spinSweepOpacity } from "../core/spin-variant";
+import { useCyclePhase } from "../hooks/use-cycle-phase";
 import {
   distanceFromCenter3,
   getPattern3Indexes,
@@ -62,9 +64,16 @@ export function Spinnerkit3Base({
   opacityPeak,
   cellPadding = 1,
   boxSize,
-  minSize
+  minSize,
+  spinVariant = false
 }: Spinnerkit3BaseProps) {
   const safeSpeed = speed > 0 ? speed : 1;
+  const spinPhase = useCyclePhase({
+    active: spinVariant && !reducedMotion && phase !== "idle",
+    cycleMsBase: 1800,
+    speed
+  });
+  const sweepAngle = spinPhase * Math.PI * 2;
   const speedScale = 1 / safeSpeed;
   const { gap, gridSpan } = getGrid3Layout(size, dotSize, cellPadding);
   const { outerDim, useWrapper } = resolveSkBoxOuterDim({ boxSize, minSize });
@@ -160,20 +169,28 @@ export function Spinnerkit3Base({
 
   const dots = dotGeometry.map((dot) => {
     const isActive = activeMask[dot.index];
-    const animationState = animationResolver
-      ? animationResolver({
-        index: dot.index,
-        row: dot.row,
-        col: dot.col,
-        distanceFromCenter: dot.distance,
-        angleFromCenter: dot.angle,
-        radiusNormalized: dot.radiusNormalizedValue,
-        manhattanDistance: dot.manhattan,
-        phase,
-        isActive,
-        reducedMotion
-      })
-      : undefined;
+    const animationState = spinVariant
+      ? {
+        style: {
+          opacity: reducedMotion || phase === "idle"
+            ? spinSweepOpacity(dot.angle, dot.radiusNormalizedValue, 0)
+            : spinSweepOpacity(dot.angle, dot.radiusNormalizedValue, sweepAngle)
+        }
+      }
+      : animationResolver
+        ? animationResolver({
+          index: dot.index,
+          row: dot.row,
+          col: dot.col,
+          distanceFromCenter: dot.distance,
+          angleFromCenter: dot.angle,
+          radiusNormalized: dot.radiusNormalizedValue,
+          manhattanDistance: dot.manhattan,
+          phase,
+          isActive,
+          reducedMotion
+        })
+        : undefined;
 
     let isBloomDot = false;
 

@@ -7,8 +7,10 @@ import { resolveSkColorTokens } from "../core/color-presets";
 import { styleOpacity, stylePx } from "../core/hydration-inline-style";
 import { remapOpacityToTriplet } from "../core/opacity-triplet";
 import { skBloomRootActive, skDotBloomParts } from "../core/sk-dot-bloom";
+import { hexSpinOpacity } from "../core/hex-spin";
 import { getPatternIndexes } from "../core/patterns";
 import { useSpinnerkitPhases } from "../core/phases";
+import { useCyclePhase } from "../hooks/use-cycle-phase";
 import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
 import { useSteppedCycle } from "../hooks/use-stepped-cycle";
 import type { SpinnerkitCommonProps } from "../types";
@@ -108,7 +110,8 @@ export function SkHex7({
   minSize,
   opacityBase,
   opacityMid,
-  opacityPeak
+  opacityPeak,
+  spinVariant = false
 }: SkHex7Props) {
   const reducedMotion = usePrefersReducedMotion();
   const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
@@ -123,6 +126,12 @@ export function SkHex7({
     speed
   });
   const frame = FRAMES[reducedMotion || skPhase === "idle" ? 0 : step] ?? FRAMES[0]!;
+  const spinCyclePhase = useCyclePhase({
+    active: spinVariant && !reducedMotion && skPhase !== "idle",
+    cycleMsBase: 1800,
+    speed
+  });
+  const spinSweepAngle = (reducedMotion || skPhase === "idle" ? 0 : spinCyclePhase) * Math.PI * 2;
   const gap =
     cellPadding ?? Math.max(1, Math.floor((size - dotSize * ROW_COUNTS[2]) / (ROW_COUNTS[2] - 1)));
   const rowGap = Math.max(1, (dotSize + gap) * HEX_ROW_PITCH_RATIO - dotSize);
@@ -178,7 +187,11 @@ export function SkHex7({
             {Array.from({ length: count }).map((_, col) => {
               const tone = frame[`${row},${col}`];
               const isActive = activePatternIndexes.includes(hexPatternIndex(row, count, col));
-              const opacity = isActive ? tone === "x" ? HIGH_OPACITY : tone === "o" ? MID_OPACITY : BASE_OPACITY : 0;
+              const opacity = isActive
+                ? spinVariant
+                  ? hexSpinOpacity(row, col, spinSweepAngle)
+                  : tone === "x" ? HIGH_OPACITY : tone === "o" ? MID_OPACITY : BASE_OPACITY
+                : 0;
                         const skBloom = skDotBloomParts(isActive, opacity, bloom, halo, ob, om, op);
 
           return (

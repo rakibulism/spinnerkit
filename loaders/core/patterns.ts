@@ -41,13 +41,21 @@ export const ROSE_INDEXES = FULL_INDEXES.filter((index) => {
   return rose > 0.6 && radius >= 1;
 });
 
+/** Full 5×5 grid minus the 4 corners — the `sk-circular-*` family's silhouette. */
+export const CIRCLE_INDEXES = FULL_INDEXES.filter((index) => {
+  const { row, col } = indexToCoord(index);
+  const isCorner = (row === 0 || row === GRID_SIZE - 1) && (col === 0 || col === GRID_SIZE - 1);
+  return !isCorner;
+});
+
 const PATTERN_INDEXES: Record<DotGridPattern, number[]> = {
   diamond: DIAMOND_INDEXES,
   full: FULL_INDEXES,
   outline: OUTLINE_INDEXES,
   rose: ROSE_INDEXES,
   cross: CROSS_INDEXES,
-  rings: RINGS_INDEXES
+  rings: RINGS_INDEXES,
+  circle: CIRCLE_INDEXES
 };
 
 export function getPatternIndexes(pattern: DotGridPattern = "diamond"): number[] {

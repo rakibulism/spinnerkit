@@ -73,7 +73,7 @@ export function SkCircular14({
       size={rest.size ?? 36}
       dotSize={rest.dotSize ?? 5}
       speed={speed}
-      pattern="full"
+      pattern="circle"
       animated={animated}
       phase={skPhase}
       onMouseEnter={onMouseEnter}

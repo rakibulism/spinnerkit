@@ -67,7 +67,7 @@ export function SkCircular5({
     <SpinnerkitBase
       {...rest}
       speed={speed}
-      pattern="full"
+      pattern="circle"
       animated={animated}
       phase={skPhase}
       onMouseEnter={onMouseEnter}

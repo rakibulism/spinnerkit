@@ -46,7 +46,9 @@ const PATTERN_INDEXES_3: Record<DotGridPattern, number[]> = {
   outline: OUTLINE_INDEXES_3,
   rose: ROSE_INDEXES_3,
   cross: CROSS_INDEXES_3,
-  rings: RINGS_INDEXES_3
+  rings: RINGS_INDEXES_3,
+  // No 3×3 loader has a circular silhouette; alias to full so the type stays exhaustive.
+  circle: FULL_INDEXES_3
 };
 
 export function getPattern3Indexes(pattern: DotGridPattern = "full"): number[] {

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { SpinnerkitColorPreset } from "./core/color-presets";
 
-export type DotGridPattern = "diamond" | "full" | "outline" | "rose" | "cross" | "rings";
+export type DotGridPattern = "diamond" | "full" | "outline" | "rose" | "cross" | "rings" | "circle";
 export type DotShape = "circle" | "square" | "diamond" | "hearts";
 
 export type SpinnerkitPhase = "idle" | "collapse" | "hoverRipple" | "loadingRipple";
@@ -55,6 +55,12 @@ export interface SpinnerkitCommonProps {
    * Minimum width and height (px) of the root slot, before any `boxSize` scaling.
    */
   minSize?: number;
+  /**
+   * When true, overrides the loader's own dot choreography with a radar-style sweep computed
+   * from each dot's real angle/radius around the shape's center — a genuine per-dot spin, not a
+   * whole-frame CSS rotation. The active dot pattern/shape is unchanged.
+   */
+  spinVariant?: boolean;
 }
 
 export interface DotAnimationContext {

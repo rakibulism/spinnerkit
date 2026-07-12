@@ -7,6 +7,7 @@ import { resolveSkColorTokens } from "@/components/ui/spinnerkit-core";
 import { styleOpacity, stylePx } from "@/components/ui/spinnerkit-core";
 import { remapOpacityToTriplet } from "@/components/ui/spinnerkit-core";
 import { skBloomRootActive, skDotBloomParts } from "@/components/ui/spinnerkit-core";
+import { hexSpinOpacity } from "@/components/ui/spinnerkit-core";
 import { getPatternIndexes } from "@/components/ui/spinnerkit-core";
 import { useSpinnerkitPhases } from "@/components/ui/spinnerkit-hooks";
 import { useCyclePhase } from "@/components/ui/spinnerkit-hooks";
@@ -118,7 +119,8 @@ export function SkHex1({
   minSize,
   opacityBase,
   opacityMid,
-  opacityPeak
+  opacityPeak,
+  spinVariant = false
 }: SkHex1Props) {
   const reducedMotion = usePrefersReducedMotion();
   const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
@@ -146,6 +148,7 @@ export function SkHex1({
   const om = clamp01(opacityMid);
   const op = clamp01(opacityPeak);
   const phase = reducedMotion || skPhase === "idle" ? 0.08 : cyclePhase;
+  const spinSweepAngle = (reducedMotion || skPhase === "idle" ? 0 : cyclePhase) * Math.PI * 2;
   const activePatternIndexes = getPatternIndexes(pattern);
   const { resolvedColor, dotFill } = resolveSkColorTokens(color, colorPreset);
   const gridStyle = {
@@ -199,7 +202,11 @@ export function SkHex1({
             {Array.from({ length: count }).map((_, col) => {
               const id = `${row},${col}`;
               const isActive = activePatternIndexes.includes(hexPatternIndex(row, count, col));
-              const opacity = isActive ? opacityForCell(id, phase) : 0;
+              const opacity = isActive
+                ? spinVariant
+                  ? hexSpinOpacity(row, col, spinSweepAngle)
+                  : opacityForCell(id, phase)
+                : 0;
 
                         const skBloom = skDotBloomParts(isActive, opacity, bloom, halo, ob, om, op);
 

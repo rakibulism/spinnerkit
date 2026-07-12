@@ -150,7 +150,7 @@ export function LoaderGallery({
       ...resolvePreviewProps(selected.slug, previewPropsOverrides),
       colorPreset: activeColorPreset.id as SpinnerkitColorPreset,
       ...(motionVariant === "spin" && supportsSpinVariant(selected.slug)
-        ? { className: "sk-spin-variant" }
+        ? { spinVariant: true }
         : {})
     };
     const detailSize = base.size ?? 30;
@@ -332,7 +332,7 @@ export function LoaderGallery({
               ...resolvePreviewProps(item.slug, previewPropsOverrides),
               colorPreset: activeColorPreset.id as SpinnerkitColorPreset,
               ...(motionVariant === "spin" && supportsSpinVariant(item.slug)
-                ? { className: "sk-spin-variant" }
+                ? { spinVariant: true }
                 : {})
             }}
             ignoreReducedMotion

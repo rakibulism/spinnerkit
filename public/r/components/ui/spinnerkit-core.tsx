@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef } from "react";
 import { useSpinnerkitPhases, usePrefersReducedMotion, useCyclePhase } from "@/components/ui/spinnerkit-hooks";
 
-export type DotGridPattern = "diamond" | "full" | "outline" | "rose" | "cross" | "rings";
+export type DotGridPattern = "diamond" | "full" | "outline" | "rose" | "cross" | "rings" | "circle";
 export type DotShape = "circle" | "square" | "diamond" | "hearts";
 export type SpinnerkitPhase = "idle" | "collapse" | "hoverRipple" | "loadingRipple";
 export type SpinnerkitColorPreset =
@@ -103,6 +103,12 @@ export interface SpinnerkitCommonProps {
   cellPadding?: number;
   boxSize?: number;
   minSize?: number;
+  /**
+   * When true, overrides the loader's own dot choreography with a radar-style sweep computed
+   * from each dot's real angle/radius around the shape's center — a genuine per-dot spin, not a
+   * whole-frame CSS rotation. The active dot pattern/shape is unchanged.
+   */
+  spinVariant?: boolean;
 }
 
 export interface DotAnimationContext {
@@ -127,6 +133,67 @@ export type DotAnimationResolver = (ctx: DotAnimationContext) => DotAnimationSta
 
 export function cx(...values: Array<string | undefined | null | false>): string {
   return values.filter(Boolean).join(" ");
+}
+
+/**
+ * Real per-dot "Spin" motion: a radar-style sweep computed from each dot's actual
+ * polar angle/radius around the loader's own center — not a whole-frame rotation.
+ * The sweep is given a slight radius-dependent twist so outer rings visibly lag
+ * inner ones, reading as a spiral vortex rather than a rigid rotating disc.
+ */
+const SPIN_BASE_OPACITY = 0.08;
+const SPIN_PEAK_OPACITY = 0.94;
+const SPIN_BEAM_WIDTH = Math.PI / 2.4;
+const SPIN_TWIST = Math.PI * 0.55;
+
+function spinSmoothstep01(t: number): number {
+  const clamped = Math.max(0, Math.min(1, t));
+  return clamped * clamped * (3 - 2 * clamped);
+}
+
+/** Shortest signed distance between two angles, wrapped into [0, PI]. */
+function spinAngularDistance(a: number, b: number): number {
+  const twoPi = Math.PI * 2;
+  let diff = (a - b) % twoPi;
+  diff = ((diff % twoPi) + twoPi) % twoPi;
+  return diff > Math.PI ? twoPi - diff : diff;
+}
+
+export function spinSweepOpacity(angleFromCenter: number, radiusNormalized: number, sweepAngle: number): number {
+  const effectiveAngle = angleFromCenter + radiusNormalized * SPIN_TWIST;
+  const distance = spinAngularDistance(effectiveAngle, sweepAngle);
+  const glow = spinSmoothstep01(1 - distance / SPIN_BEAM_WIDTH);
+  return SPIN_BASE_OPACITY + glow * (SPIN_PEAK_OPACITY - SPIN_BASE_OPACITY);
+}
+
+/** Shared by every sk-hex-* file — all ten use this exact row/col hexagon layout. */
+const HEX_ROW_COUNTS_FOR_SPIN = [3, 4, 5, 4, 3] as const;
+const HEX_SPIN_CENTER_ROW = 2;
+const HEX_SPIN_MAX_RADIUS = Math.hypot(HEX_SPIN_CENTER_ROW, (HEX_ROW_COUNTS_FOR_SPIN[2] - 1) / 2);
+
+function hexSpinCenterColForRow(row: number): number {
+  return (HEX_ROW_COUNTS_FOR_SPIN[row]! - 1) / 2;
+}
+
+export function hexSpinOpacity(row: number, col: number, sweepAngle: number): number {
+  const dy = row - HEX_SPIN_CENTER_ROW;
+  const dx = col - hexSpinCenterColForRow(row);
+  const angle = Math.atan2(dy, dx);
+  const radiusNormalized = Math.min(1, Math.hypot(dy, dx) / HEX_SPIN_MAX_RADIUS);
+  return spinSweepOpacity(angle, radiusNormalized, sweepAngle);
+}
+
+/** Shared by every sk-triangle-* file — all twenty use this 7×7 grid centered at (3,3). */
+const TRIANGLE_SPIN_CENTER_ROW = 3;
+const TRIANGLE_SPIN_CENTER_COL = 3;
+const TRIANGLE_SPIN_MAX_RADIUS = Math.hypot(TRIANGLE_SPIN_CENTER_ROW, TRIANGLE_SPIN_CENTER_COL);
+
+export function triangleSpinOpacity(row: number, col: number, sweepAngle: number): number {
+  const dy = row - TRIANGLE_SPIN_CENTER_ROW;
+  const dx = col - TRIANGLE_SPIN_CENTER_COL;
+  const angle = Math.atan2(dy, dx);
+  const radiusNormalized = Math.min(1, Math.hypot(dy, dx) / TRIANGLE_SPIN_MAX_RADIUS);
+  return spinSweepOpacity(angle, radiusNormalized, sweepAngle);
 }
 
 export const GRID_SIZE = 5;
@@ -167,13 +234,21 @@ export const ROSE_INDEXES = FULL_INDEXES.filter((index) => {
   return rose > 0.6 && radius >= 1;
 });
 
+/** Full 5×5 grid minus the 4 corners — the `sk-circular-*` family's silhouette. */
+export const CIRCLE_INDEXES = FULL_INDEXES.filter((index) => {
+  const { row, col } = indexToCoord(index);
+  const isCorner = (row === 0 || row === GRID_SIZE - 1) && (col === 0 || col === GRID_SIZE - 1);
+  return !isCorner;
+});
+
 const PATTERN_INDEXES: Record<DotGridPattern, number[]> = {
   diamond: DIAMOND_INDEXES,
   full: FULL_INDEXES,
   outline: OUTLINE_INDEXES,
   rose: ROSE_INDEXES,
   cross: CROSS_INDEXES,
-  rings: RINGS_INDEXES
+  rings: RINGS_INDEXES,
+  circle: CIRCLE_INDEXES
 };
 
 export function getPatternIndexes(pattern: DotGridPattern = "diamond"): number[] {
@@ -721,11 +796,18 @@ export function SpinnerkitBase({
   opacityPeak,
   cellPadding,
   boxSize,
-  minSize
+  minSize,
+  spinVariant = false
 }: SpinnerkitBaseProps) {
   const patternIndexes = new Set(getPatternIndexes(pattern));
   const safeSpeed = speed > 0 ? speed : 1;
   const speedScale = 1 / safeSpeed;
+  const spinPhase = useCyclePhase({
+    active: spinVariant && !reducedMotion && phase !== "idle",
+    cycleMsBase: 1800,
+    speed
+  });
+  const sweepAngle = spinPhase * Math.PI * 2;
   const { gap, gridSpan } = getGrid5Layout(size, dotSize, cellPadding);
   const { outerDim, useWrapper } = resolveSkBoxOuterDim({ boxSize, minSize });
   const scale = useWrapper && gridSpan > 0 ? outerDim / gridSpan : 1;
@@ -765,20 +847,28 @@ export function SpinnerkitBase({
     const deltaX = (col - center) * unit;
     const deltaY = (row - center) * unit;
 
-    const animationState = animationResolver
-      ? animationResolver({
-        index,
-        row,
-        col,
-        distanceFromCenter: distance,
-        angleFromCenter: angle,
-        radiusNormalized: radiusNormalizedValue,
-        manhattanDistance: manhattan,
-        phase,
-        isActive,
-        reducedMotion
-      })
-      : {};
+    const animationState = spinVariant
+      ? {
+        style: {
+          opacity: reducedMotion || phase === "idle"
+            ? spinSweepOpacity(angle, radiusNormalizedValue, 0)
+            : spinSweepOpacity(angle, radiusNormalizedValue, sweepAngle)
+        }
+      }
+      : animationResolver
+        ? animationResolver({
+          index,
+          row,
+          col,
+          distanceFromCenter: distance,
+          angleFromCenter: angle,
+          radiusNormalized: radiusNormalizedValue,
+          manhattanDistance: manhattan,
+          phase,
+          isActive,
+          reducedMotion
+        })
+        : {};
 
     const resolvedAnimationStyle = animationState.style ? { ...animationState.style } : undefined;
     let isBloomDot = false;
@@ -951,7 +1041,9 @@ const PATTERN_INDEXES_3: Record<DotGridPattern, number[]> = {
   outline: OUTLINE_INDEXES_3,
   rose: ROSE_INDEXES_3,
   cross: CROSS_INDEXES_3,
-  rings: RINGS_INDEXES_3
+  rings: RINGS_INDEXES_3,
+  // No 3×3 loader has a circular silhouette; alias to full so the type stays exhaustive.
+  circle: FULL_INDEXES_3
 };
 
 export function getPattern3Indexes(pattern: DotGridPattern = "full"): number[] {
@@ -1193,11 +1285,18 @@ export function Spinnerkit3Base({
   opacityPeak,
   cellPadding = 1,
   boxSize,
-  minSize
+  minSize,
+  spinVariant = false
 }: Spinnerkit3BaseProps) {
   const patternIndexes = new Set(getPattern3Indexes(pattern));
   const safeSpeed = speed > 0 ? speed : 1;
   const speedScale = 1 / safeSpeed;
+  const spinPhase = useCyclePhase({
+    active: spinVariant && !reducedMotion && phase !== "idle",
+    cycleMsBase: 1800,
+    speed
+  });
+  const sweepAngle = spinPhase * Math.PI * 2;
   const { gap, gridSpan } = getGrid3Layout(size, dotSize, cellPadding);
   const { outerDim, useWrapper } = resolveSkBoxOuterDim({ boxSize, minSize });
   const scale = useWrapper && gridSpan > 0 ? outerDim / gridSpan : 1;
@@ -1243,20 +1342,28 @@ export function Spinnerkit3Base({
     const deltaX = (col - center) * unit;
     const deltaY = (row - center) * unit;
 
-    const animationState = animationResolver
-      ? animationResolver({
-        index,
-        row,
-        col,
-        distanceFromCenter: distance,
-        angleFromCenter: angle,
-        radiusNormalized: radiusNormalizedValue,
-        manhattanDistance: manhattan,
-        phase,
-        isActive,
-        reducedMotion
-      })
-      : {};
+    const animationState = spinVariant
+      ? {
+        style: {
+          opacity: reducedMotion || phase === "idle"
+            ? spinSweepOpacity(angle, radiusNormalizedValue, 0)
+            : spinSweepOpacity(angle, radiusNormalizedValue, sweepAngle)
+        }
+      }
+      : animationResolver
+        ? animationResolver({
+          index,
+          row,
+          col,
+          distanceFromCenter: distance,
+          angleFromCenter: angle,
+          radiusNormalized: radiusNormalizedValue,
+          manhattanDistance: manhattan,
+          phase,
+          isActive,
+          reducedMotion
+        })
+        : {};
 
     const resolvedAnimationStyle = animationState.style ? { ...animationState.style } : undefined;
     let isBloomDot = false;

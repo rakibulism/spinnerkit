@@ -3,11 +3,13 @@
 import type { CSSProperties } from "react";
 
 import { cx } from "@/components/ui/spinnerkit-core";
+import { triangleSpinOpacity } from "@/components/ui/spinnerkit-core";
 import { resolveSkColorTokens } from "@/components/ui/spinnerkit-core";
 import { useSpinnerkitPhases } from "@/components/ui/spinnerkit-hooks";
 import { styleOpacity, stylePx } from "@/components/ui/spinnerkit-core";
 import { remapOpacityToTriplet } from "@/components/ui/spinnerkit-core";
 import { skBloomHaloSpreadClass, skBloomRootActive, skDotBloomParts } from "@/components/ui/spinnerkit-core";
+import { useCyclePhase } from "@/components/ui/spinnerkit-hooks";
 import { usePrefersReducedMotion } from "@/components/ui/spinnerkit-hooks";
 import { useSteppedCycle } from "@/components/ui/spinnerkit-hooks";
 import type { SpinnerkitCommonProps } from "@/components/ui/spinnerkit-core";
@@ -59,7 +61,8 @@ export function SkTriangle5({
   cellPadding,
   opacityBase,
   opacityMid,
-  opacityPeak
+  opacityPeak,
+  spinVariant = false
 }: SkTriangle5Props) {
   const reducedMotion = usePrefersReducedMotion();
   const { phase: skPhase, onMouseEnter, onMouseLeave } = useSpinnerkitPhases({
@@ -67,6 +70,12 @@ export function SkTriangle5({
     hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
     speed
   });
+  const spinCyclePhase = useCyclePhase({
+    active: spinVariant && !reducedMotion && skPhase !== "idle",
+    cycleMsBase: 1800,
+    speed
+  });
+  const spinSweepAngle = (reducedMotion || skPhase === "idle" ? 0 : spinCyclePhase) * Math.PI * 2;
   const step = useSteppedCycle({
     active: !reducedMotion && skPhase !== "idle",
     cycleMsBase: 1700,
@@ -132,6 +141,9 @@ export function SkTriangle5({
             }
           }
 
+          if (spinVariant && isActive) {
+            opacity = triangleSpinOpacity(row, col, spinSweepAngle);
+          }
           const skBloom = skDotBloomParts(isActive, opacity, bloom, halo, opacityBase, opacityMid, opacityPeak);
 
           return (
