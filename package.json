@@ -27,7 +27,7 @@
     "geist": "^1.7.0",
     "lucide-react": "^1.24.0",
     "motion": "^12.38.0",
-    "next": "^16.2.6",
+    "next": "^16.2.11",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "shiki": "^4.0.2"
@@ -56,8 +56,9 @@
       "minimatch@10>brace-expansion": ">=5.0.6",
       "form-data": ">=4.0.6",
       "@babel/core": ">=7.29.6",
-      "js-yaml": ">=4.2.0",
-      "postcss": ">=8.5.10"
+      "js-yaml": ">=5.2.2",
+      "postcss": ">=8.5.10",
+      "sharp": ">=0.35.0"
     }
   }
 }
